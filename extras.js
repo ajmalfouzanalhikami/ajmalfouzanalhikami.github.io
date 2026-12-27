@@ -784,9 +784,6 @@
     var pm = q('.pause-motion:not(.simple-toggle):not(.install-app) .pm-txt'); if (pm) pm.textContent = labelFor('pause');
     var st = q('.simple-toggle .pm-txt'); if (st) st.textContent = labelFor('simple');
     var ia = q('.install-app .pm-txt'); if (ia) ia.textContent = labelFor('install');
-    var nt = document.querySelectorAll('.x-navtools button');
-    if (nt[0]) nt[0].textContent = labelFor('simple');
-    if (nt[1]) nt[1].textContent = labelFor('pause');
     var l2 = document.documentElement.getAttribute('lang') || 'en';
     if (document.body) { var bb = document.body; bb.className = bb.className.replace(/\blang-[a-z]{2}\b/g, '').trim(); bb.classList.add('lang-' + l2); }
     var tod = q('.x-tod'); if (tod) { var t = tod.querySelector('.x-tod-t'); if (t) { var l = document.documentElement.getAttribute('lang') || 'en'; var A = { en: 'Available', ml: 'ലഭ്യം', ar: 'متاح', ur: 'دستیاب', ta: 'கிடைக்கிறது', fr: 'Disponible', es: 'Disponible' }; t.textContent = A[l] || A.en; } }

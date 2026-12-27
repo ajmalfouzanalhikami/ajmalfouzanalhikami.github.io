@@ -138,6 +138,11 @@
       mb.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     $$('.nav a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); document.documentElement.classList.remove('nav-open'); mb.setAttribute('aria-expanded', 'false'); }); });
+    new MutationObserver(function () {
+      var open = nav.classList.contains('open');
+      mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.documentElement.classList.toggle('nav-open', open);
+    }).observe(nav, { attributes: true, attributeFilter: ['class'] });
   }
 
   /* ---------- filters ---------- */
