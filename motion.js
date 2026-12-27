@@ -334,7 +334,7 @@
       var r = host.getBoundingClientRect();
       var vh = window.innerHeight;
       var total = r.height + vh * 0.6;
-      var p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (total * 0.75)));
+      var p = Math.min(1, Math.max(0, (vh * 0.95 - r.top) / (total * 0.55)));
       var upto = Math.round(p * words.length);
       words.forEach(function (w, i) { w.classList.toggle('lit', i < upto); });
     }
@@ -387,6 +387,220 @@
     });
   }
 
+
+  /* ---------- 12. the About portrait assembles out of particles ---------- */
+  function particlePortrait() {
+    if (!on('reveals') || reduce) return;
+    var fig = document.querySelector('#about .portrait .frame');
+    var img = fig && fig.querySelector('img');
+    if (!fig || !img) return;
+    var cv = document.createElement('canvas');
+    cv.className = 'pcanvas';
+    fig.appendChild(cv);
+    var ctx = cv.getContext('2d');
+    var W = 0, H = 0, parts = [], raf = 0, settled = 0;
+    function build() {
+      var r = fig.getBoundingClientRect();
+      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var sw = Math.max(20, Math.round(W / 4)), sh = Math.max(20, Math.round(H / 4));
+      var off = document.createElement('canvas');
+      off.width = sw; off.height = sh;
+      var octx = off.getContext('2d');
+      try { octx.drawImage(img, 0, 0, sw, sh); } catch (e) { cv.remove(); return; }
+      var data;
+      try { data = octx.getImageData(0, 0, sw, sh).data; } catch (e) { cv.remove(); return; }
+      var step = window.innerWidth < 700 ? 2 : 2;
+      parts = [];
+      for (var y = 0; y < sh; y += step) {
+        for (var x = 0; x < sw; x += step) {
+          var i = (y * sw + x) * 4;
+          if (data[i + 3] < 40) continue;
+          parts.push({
+            tx: (x / sw) * W, ty: (y / sh) * H,
+            col: 'rgb(' + data[i] + ',' + data[i + 1] + ',' + data[i + 2] + ')',
+            x: Math.random() * W, y: Math.random() * H,
+            d: Math.random() * 0.45
+          });
+        }
+      }
+    }
+    function frame(ts) {
+      var t = (ts - t0) / 1500;
+      ctx.clearRect(0, 0, W, H);
+      settled = 0;
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        var k = Math.min(1, Math.max(0, (t - p.d) / 0.45));
+        var e = 1 - Math.pow(1 - k, 3);
+        var x = p.x + (p.tx - p.x) * e;
+        var y = p.y + (p.ty - p.y) * e;
+        if (k >= 1) settled++;
+        ctx.fillStyle = p.col;
+        ctx.globalAlpha = 0.25 + e * 0.75;
+        ctx.fillRect(x, y, 1.6, 1.6);
+      }
+      ctx.globalAlpha = 1;
+      if (settled >= parts.length) {
+        cv.style.opacity = '0';
+        setTimeout(function () { cv.remove(); }, 700);
+        return;
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    var t0 = 0, started = false;
+    function start() {
+      if (started) return; started = true;
+      build();
+      if (!parts.length) { cv.remove(); return; }
+      t0 = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+    if (!('IntersectionObserver' in window)) { return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { start(); io.unobserve(fig); } });
+    }, { threshold: 0.25 });
+    io.observe(fig);
+  }
+
+
+  /* ---------- 13. Ask about him: a local answer engine, no key, no network ---------- */
+  function askEngine() {
+    var host = $('[data-ask]');
+    if (!host || !window.FACTS) return;
+    var form = $('.ask-form', host), input = $('#askq', host), out = $('.ask-out', host);
+    var lang = function () { var l = document.documentElement.getAttribute('lang') || 'en'; return l; };
+    var STOP = ('the a an is are was were do does did of to in on for and or his him he she it that this what who how ' +
+      'where when why which tell me about please can you could would i we they their there here from with as at by').split(' ');
+    function tokens(s) {
+      return (s || '').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/)
+        .filter(function (w) { return w && STOP.indexOf(w) === -1 && w.length > 1; });
+    }
+    function answer(q) {
+      var t = tokens(q);
+      if (!t.length) t = (q || '').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(function (w) { return w && w.length > 1; });
+      if (!t.length) return null;
+      var best = null, bestScore = 0;
+      window.FACTS.entries.forEach(function (e) {
+        var kw = e.q.join(' ').toLowerCase();
+        var body = (e.en || '').toLowerCase();
+        var score = 0;
+        t.forEach(function (w) {
+          if (kw.indexOf(w) !== -1) score += 4;
+          else if (w.length > 4 && body.indexOf(w) !== -1) score += 1;
+        });
+        if (score > bestScore) { bestScore = score; best = e; }
+      });
+      if (!best || bestScore < 4) return null;
+      return best;
+    }
+    function reply(q) {
+      var l = lang(), e = answer(q);
+      var text;
+      if (!e) text = (window.FACTS.fallback[l] || window.FACTS.fallback.en);
+      else text = e[l] || e.en;
+      if (!e && l !== 'en' && l !== 'ml') text = window.FACTS.fallback.en;
+      if (e && l !== 'en' && l !== 'ml') text = e.en;
+      out.textContent = text;
+      out.classList.add('on');
+    }
+    var PH = {
+      en: 'What does he teach?', ml: 'അദ്ദേഹം എന്താണ് പഠിപ്പിക്കുന്നത്?',
+      ar: 'ماذا يدرّس؟', ur: 'وہ کیا پڑھاتے ہیں؟', ta: 'அவர் என்ன கற்பிக்கிறார்?',
+      fr: 'Qu’enseigne-t-il ?', es: '¿Qué enseña?'
+    };
+    function setPh() {
+      var l = lang();
+      input.setAttribute('placeholder', PH[l] || PH.en);
+      input.setAttribute('dir', (l === 'ar' || l === 'ur') ? 'rtl' : 'ltr');
+    }
+    setPh();
+    document.addEventListener('langchange', function () { setTimeout(setPh, 20); });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      reply(input.value);
+    });
+    $$('[data-askq]', host).forEach(function (b) {
+      b.addEventListener('click', function () { input.value = b.getAttribute('data-askq'); reply(input.value); });
+    });
+  }
+
+
+  /* ---------- 14. desktop pointer effects: spotlight and magnetic buttons ---------- */
+  function pointerFx() {
+    if (reduce || window.matchMedia('(pointer: coarse)').matches) return;
+    var spot = document.createElement('div');
+    spot.className = 'spotlight';
+    document.body.appendChild(spot);
+    var x = window.innerWidth / 2, y = window.innerHeight / 2, tx = x, ty = y, raf = 0;
+    function loop() {
+      x += (tx - x) * 0.12; y += (ty - y) * 0.12;
+      spot.style.transform = 'translate3d(' + (x - 260).toFixed(1) + 'px,' + (y - 260).toFixed(1) + 'px,0)';
+      raf = requestAnimationFrame(loop);
+    }
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      spot.classList.add('on');
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { spot.classList.remove('on'); });
+    loop();
+
+    if (!on('magnetic')) return;
+    $$('.btn, .ask-form button, .chip').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+        var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+        el.style.transform = 'translate(' + (dx * 8).toFixed(1) + 'px,' + (dy * 6).toFixed(1) + 'px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  }
+
+
+  /* ---------- 15. film grain, and scrambling headings in Latin scripts only ---------- */
+  function grain() {
+    var g = document.createElement('div');
+    g.className = 'grain';
+    g.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(g);
+  }
+  function scramble() {
+    var LATIN = { en: 1, fr: 1, es: 1 };
+    if (!LATIN[document.documentElement.getAttribute('lang') || 'en']) return;
+    var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*';
+    var targets = $$('.sec-head h2 .en, .hero h1 span span, .vid-title');
+    targets.forEach(function (el) {
+      var text = el.textContent;
+      if (!text || text.length > 60) return;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          io.unobserve(el);
+          var t0 = null, dur = 700;
+          function step(ts) {
+            if (!t0) t0 = ts;
+            var p = Math.min(1, (ts - t0) / dur);
+            var keep = Math.floor(p * text.length);
+            var out = '';
+            for (var i = 0; i < text.length; i++) {
+              var c = text[i];
+              if (i < keep || c === ' ') out += c;
+              else out += chars[Math.floor(Math.random() * chars.length)];
+            }
+            el.textContent = out;
+            if (p < 1) requestAnimationFrame(step); else el.textContent = text;
+          }
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0.4 });
+      io.observe(el);
+    });
+  }
+
   var F = (window.SITE_CONFIG && window.SITE_CONFIG.features) || {};
   function on(k) { return F[k] !== false; }
   function smooth() {
@@ -409,6 +623,11 @@
     wordLight();
     localTime();
     simpleMode();
+    particlePortrait();
+    if (on('askMe')) askEngine();
+    if (on('pointerFx')) pointerFx();
+    if (on('grain')) grain();
+    if (on('scramble')) scramble();
     if (window.applyLang) window.applyLang(document.documentElement.getAttribute('lang') || 'en');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

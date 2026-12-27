@@ -13,7 +13,10 @@ window.SITE_CONFIG = {
     skillsOrbit: true,    /* draggable 3D ring of his subjects */
     popCards: true,       /* cards that pop in */
     videos: true,         /* the five talk embeds */
-    pointerGlow: true,
+    pointerFx: true,      /* desktop spotlight and magnetic buttons */
+    magnetic: true,
+    grain: true,          /* film grain overlay */
+    scramble: true,       /* Latin-script headings only, never Arabic, Urdu, Malayalam or Tamil */
     tilt: true,           /* phone tilt, asks permission on first tap */
 
     /* built, switched off until the material or the account exists */
@@ -23,7 +26,7 @@ window.SITE_CONFIG = {
     testimonials: false,  /* needs real quotes and permission */
     certificates: false,  /* needs the certificates themselves */
     splat: false,         /* needs a Gaussian splat scan */
-    askMe: false,         /* local answer engine, no key, no external call */
+    askMe: true,          /* local answer engine, no key, no external call */
     sound: false,         /* muted by default */
     commandMenu: false,
     recruiterMode: true

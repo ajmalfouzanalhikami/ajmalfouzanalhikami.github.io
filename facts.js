@@ -1,0 +1,52 @@
+/* The answer file for "Ask about me". Only what is grounded is in here.
+   No key, no network, no invention: if a question is not covered, it says so. */
+window.FACTS = {
+  entries: [
+    { q: ['who', 'about', 'introduce', 'introduction', 'who is he'],
+      en: 'Ajmal Fouzan Alhikami is a teacher, writer and speaker from Thiruvananthapuram, Kerala, and a student of Arabic and the humanities at the Islamic University of Madinah. He is a hafiz of the Qur\'an.',
+      ml: 'അജ്മൽ ഫൗസാൻ അൽഹികമി തിരുവനന്തപുരം സ്വദേശിയായ അധ്യാപകനും എഴുത്തുകാരനും പ്രഭാഷകനുമാണ്. മദീന ഇസ്ലാമിക് യൂണിവേഴ്സിറ്റിയിൽ അറബി ഭാഷയും ഹ്യുമാനിറ്റീസും പഠിക്കുന്നു. ഖുർആൻ ഹാഫിളാണ്.' },
+    { q: ['hafiz', 'quran', 'memorise', 'memorize'],
+      en: 'He is a hafiz of the Qur\'an, and Qur\'an and its memorisation are part of what he teaches.',
+      ml: 'അദ്ദേഹം ഖുർആൻ ഹാഫിളാണ്; ഖുർആനും ഹിഫ്ളും അദ്ദേഹം പഠിപ്പിക്കുന്ന വിഷയങ്ങളിൽ ഉൾപ്പെടുന്നു.' },
+    { q: ['study', 'studies', 'university', 'madinah', 'education', 'degree', 'arabic'],
+      en: 'He studies Arabic and the humanities at the College of Arabic and Humanities of the Islamic University of Madinah. Earlier he took a degree in Arabic language and literature at the University of Calicut, then undergraduate study in Dawa and Usool ud-Deen and a postgraduate degree in Hadith at Jamia Al Hind Al Islamiyya.',
+      ml: 'മദീന ഇസ്ലാമിക് യൂണിവേഴ്സിറ്റിയുടെ കോളേജ് ഓഫ് അറബിക് ആൻഡ് ഹ്യുമാനിറ്റീസിൽ അറബി ഭാഷയും ഹ്യുമാനിറ്റീസും പഠിക്കുന്നു. അതിനുമുമ്പ് കാലിക്കറ്റ് യൂണിവേഴ്സിറ്റിയിൽ അറബി ഭാഷയിലും സാഹിത്യത്തിലും ബിരുദം; ജാമിഅ അൽ ഹിന്ദ് അൽ ഇസ്ലാമിയ്യയിൽ ദഅ്‌വയിലും ഉസൂലുദ്ദീനിലും ബിരുദം, ഹദീസിൽ ബിരുദാനന്തര ബിരുദം.' },
+    { q: ['teach', 'teaches', 'classes', 'subject', 'subjects', 'what does he teach'],
+      en: 'He teaches Qur\'an and its memorisation, hadith, the Prophet\'s biography, Arabic, and Islamic history, working outward from the classical sciences.',
+      ml: 'ഖുർആനും ഹിഫ്ളും, ഹദീസ്, പ്രവാചക ചരിത്രം, അറബി ഭാഷ, ഇസ്ലാമിക ചരിത്രം എന്നിവ പഠിപ്പിക്കുന്നു.' },
+    { q: ['seerah', '103', 'series', 'wisdom', 'classes count'],
+      en: 'His Malayalam Seerah series, Muhammad ﷺ: Life and Message, ran to 103 weekly classes on Wisdom Vengara TV between 2022 and 2025.',
+      ml: '\'മുഹമ്മദ് നബി ﷺ ജീവിതവും സന്ദേശവും\' എന്ന മലയാളം സീറ ക്ലാസ് 2022 മുതൽ 2025 വരെ വിസ്ഡം വെങ്ങാര ടിവിയിൽ 103 ഭാഗങ്ങളായി നടന്നു.' },
+    { q: ['rushd', 'institute', 'founder', 'heads'],
+      en: 'He heads the Rushd Institute for Islamic Studies, an institution built so that people can study the Islamic sciences in depth and in order rather than in pieces.',
+      ml: 'ഗൗരവമുള്ള ഇസ്ലാമിക പഠനത്തിനായി അദ്ദേഹം നയിക്കുന്ന സ്ഥാപനമാണ് റുഷ്ദ് ഇൻസ്റ്റിറ്റ്യൂട്ട് ഫോർ ഇസ്ലാമിക് സ്റ്റഡീസ്.' },
+    { q: ['madinah journal', 'journal', 'magazine'],
+      en: 'He founded Madinah Journal with fellow students at the Islamic University of Madinah.',
+      ml: 'മദീന ഇസ്ലാമിക് യൂണിവേഴ്സിറ്റിയിലെ സഹപാഠികളോടൊപ്പം അദ്ദേഹം മദീന ജേണൽ സ്ഥാപിച്ചു.' },
+    { q: ['write', 'writes', 'blog', 'deewan', 'medium', 'essays', 'articles'],
+      en: 'He writes essays and longer studies on Islamic history, on scholarship and its people, and on the questions Muslims in Kerala are living with: in Malayalam on his blog Deewan, and in English on Medium. Deewan carries more than eighty essays and studies.',
+      ml: 'ഇസ്ലാമിക ചരിത്രം, പണ്ഡിതർ, കേരളത്തിലെ മുസ്ലിംകളുടെ ജീവിത ചോദ്യങ്ങൾ എന്നിവയെക്കുറിച്ച് ഉപന്യാസങ്ങളും പഠനങ്ങളും എഴുതുന്നു: മലയാളത്തിൽ \'ദീവാൻ\' ബ്ലോഗിലും ഇംഗ്ലീഷിൽ മീഡിയത്തിലും. ദീവാനിൽ എൺപതിലധികം രചനകളുണ്ട്.' },
+    { q: ['language', 'languages', 'speak', 'malayalam'],
+      en: 'He works in Malayalam, Arabic and English. This site is available in seven languages.',
+      ml: 'മലയാളം, അറബി, ഇംഗ്ലീഷ് എന്നിവയിലാണ് അദ്ദേഹത്തിന്റെ പ്രവർത്തനം. ഈ സൈറ്റ് ഏഴു ഭാഷകളിൽ ലഭ്യമാണ്.' },
+    { q: ['talk', 'talks', 'speak', 'speaker', 'video', 'videos', 'watch'],
+      en: 'Five of his talks are on this page, playable in place: a Kerala Youth Conference session, a Kasaragod conference speech, a Juma khutbah at Masjidul Kousar, an episode of the Bayan series, and an interview on Peace Radio.',
+      ml: 'അദ്ദേഹത്തിന്റെ അഞ്ച് പ്രഭാഷണങ്ങൾ ഈ പേജിൽ തന്നെ കാണാം: കേരള യൂത്ത് കോൺഫറൻസ്, കാസർഗോഡ് സമ്മേളനം, മസ്ജിദുൽ കൗസറിലെ ജുമുഅ ഖുതുബ, ബയാൻ സീരീസ്, പീസ് റേഡിയോ അഭിമുഖം.' },
+    { q: ['where', 'live', 'lives', 'location', 'from', 'kerala', 'home'],
+      en: 'He is from Thiruvananthapuram, Kerala, and lives in Madinah, where he is studying.',
+      ml: 'തിരുവനന്തപുരം, കേരളം എന്നിവിടങ്ങളിൽ നിന്നാണ്; ഇപ്പോൾ പഠനത്തിനായി മദീനയിൽ താമസിക്കുന്നു.' },
+    { q: ['contact', 'email', 'reach', 'message', 'whatsapp', 'instagram'],
+      en: 'The surest route is a direct message on Instagram, @fouzan_elhikami. The WhatsApp channel carries new work as it appears.',
+      ml: 'ഏറ്റവും ഉറപ്പുള്ള വഴി ഇൻസ്റ്റാഗ്രാമിൽ നേരിട്ട് സന്ദേശം അയക്കുന്നതാണ്: @fouzan_elhikami. പുതിയ രചനകൾ വാട്ട്സ്ആപ്പ് ചാനലിൽ വരും.' },
+    { q: ['athahseen', 'academy', 'quran academy'],
+      en: 'Athahseen Quran Academy is an online Qur\'an academy run mostly by students and graduates of the Islamic University of Madinah, and he teaches there.',
+      ml: 'മദീന ഇസ്ലാമിക് യൂണിവേഴ്സിറ്റിയിലെ വിദ്യാർഥികളും ബിരുദധാരികളും നടത്തുന്ന ഓൺലൈൻ ഖുർആൻ അക്കാദമിയാണ് അതഹ്‌സീൻ; അവിടെ അദ്ദേഹം പഠിപ്പിക്കുന്നു.' },
+    { q: ['roles', 'work', 'experience', 'khatib', 'principal'],
+      en: 'He has been khatib of Masjid Al Kauthar, head of the Islamic Studies department, principal of the School of Qur\'an and the residential campus, and director of the Al Hind Research Academy.',
+      ml: 'മസ്ജിദുൽ കൗസറിന്റെ ഖതീബ്, ഇസ്ലാമിക് സ്റ്റഡീസ് വിഭാഗം മേധാവി, സ്കൂൾ ഓഫ് ഖുർആന്റെയും റെസിഡൻഷ്യൽ കാമ്പസിന്റെയും പ്രിൻസിപ്പൽ, അൽ ഹിന്ദ് റിസർച്ച് അക്കാദമിയുടെ ഡയറക്ടർ എന്നീ നിലകളിൽ പ്രവർത്തിച്ചിട്ടുണ്ട്.' }
+  ],
+  fallback: {
+    en: 'That is not in his file, so I will not guess. Ask about his work, his studies, his teaching, the Rushd Institute, Madinah Journal, his writing, his talks, or how to reach him.',
+    ml: 'അത് ഇവിടെയുള്ള വിവരങ്ങളിൽ ഇല്ല, അതിനാൽ ഞാൻ ഊഹിക്കുന്നില്ല. അദ്ദേഹത്തിന്റെ പ്രവർത്തനം, പഠനം, അധ്യാപനം, റുഷ്ദ് ഇൻസ്റ്റിറ്റ്യൂട്ട്, മദീന ജേണൽ, എഴുത്ത്, പ്രഭാഷണങ്ങൾ, ബന്ധപ്പെടാനുള്ള വഴി എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.'
+  }
+};

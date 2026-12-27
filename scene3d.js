@@ -146,6 +146,42 @@ function init() {
   const dust = new THREE.Points(dustGeo, dustMat);
   scene.add(dust);
 
+
+  /* ---------- milestones along the road: a marker and a year at each stop ---------- */
+  const MILESTONES = ['2016', '2018', '2019', '2021', '2022', '2025', '2026'];
+  function yearSprite(text) {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 128;
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, 256, 128);
+    g.font = '600 64px Georgia, serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillStyle = 'rgba(247,227,187,0.95)';
+    g.fillText(text, 128, 64);
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 4;
+    const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0.9 }));
+    m.scale.set(2.6, 1.3, 1);
+    return m;
+  }
+  const milestones = [];
+  MILESTONES.forEach(function (year, i) {
+    const t = 0.14 + (i / (MILESTONES.length - 1)) * 0.72;
+    const p = road.getPointAt(t);
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(0.42, 0.035, 8, 40),
+      new THREE.MeshStandardMaterial({ color: i % 2 ? TURQ : TERRA, emissive: i % 2 ? 0x07403c : 0x2a0b04, emissiveIntensity: 1.1, roughness: 0.4 })
+    );
+    ring.position.set(p.x, p.y - 1.1, p.z);
+    ring.rotation.x = Math.PI / 2;
+    scene.add(ring);
+    const sp = yearSprite(year);
+    sp.position.set(p.x, p.y - 0.35, p.z);
+    scene.add(sp);
+    milestones.push({ ring: ring, sprite: sp, t: t });
+  });
+
   /* ---------- pointer and tilt ---------- */
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   window.addEventListener('pointermove', (e) => {
@@ -379,6 +415,12 @@ function init() {
       m.position.y += Math.sin(t * 0.6 + i) * 0.0012;
     });
 
+    milestones.forEach(function (m, i) {
+      m.ring.rotation.z = t * 0.5 + i;
+      var near = Math.abs(camT - m.t);
+      m.sprite.material.opacity = Math.max(0, 0.95 - near * 4.2);
+      m.ring.material.emissiveIntensity = 0.7 + Math.max(0, 1 - near * 3) * 1.4;
+    });
     dust.rotation.y = pointer.x * 0.06;
     dust.position.y = Math.sin(t * 0.25) * 0.25 - smooth * 1.2;
 
