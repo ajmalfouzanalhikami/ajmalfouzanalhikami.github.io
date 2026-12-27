@@ -164,7 +164,9 @@
       var img = $('img', figs[idx]);
       lbImg.src = img.getAttribute('data-full') || img.src;
       lbImg.alt = img.alt;
-      lbCap.textContent = $('figcaption', figs[idx]).textContent;
+      var capEl = $('figcaption', figs[idx]);
+      var en = capEl.querySelector('.en');
+      lbCap.textContent = (en ? en.textContent : capEl.textContent).trim();
     }
     figs.forEach(function (f, i) {
       f.setAttribute('tabindex', '0');

@@ -1,0 +1,39 @@
+/* One switchboard for every effect. Flip a flag to false and that layer does not load.
+   Nothing here needs a build step; it is read before any other script. */
+window.SITE_CONFIG = {
+  features: {
+    /* experience layer */
+    world3d: true,        /* the persistent WebGL scene behind the page */
+    smoothScroll: true,   /* Lenis */
+    spine: true,          /* the journey rail with its stops */
+    reveals: true,        /* staged scroll arrivals */
+    odometers: true,      /* rolling numbers */
+    routeMap: true,       /* self-drawing Kerala to Madinah route */
+    classChart: true,     /* the 103-bar field */
+    popCards: true,       /* cards that pop in */
+    videos: true,         /* the five talk embeds */
+    pointerGlow: true,
+    tilt: true,           /* phone tilt, asks permission on first tap */
+
+    /* built, switched off until the material or the account exists */
+    guestbook: false,     /* needs a backend or a third-party service */
+    visitorGlobe: false,  /* needs a backend; stores nothing personal */
+    analytics: false,     /* needs an account he does not have */
+    testimonials: false,  /* needs real quotes and permission */
+    certificates: false,  /* needs the certificates themselves */
+    splat: false,         /* needs a Gaussian splat scan */
+    askMe: false,         /* local answer engine, no key, no external call */
+    sound: false,         /* muted by default */
+    commandMenu: false,
+    recruiterMode: false
+  },
+  /* live widgets read public feeds, no account, cached in the browser */
+  feeds: {
+    blogger: 'https://deewanbyfouzan.blogspot.com/feeds/posts/default?alt=json',
+    youtubeChannelId: '',
+    githubUser: '',
+    cacheMinutes: 60
+  },
+  videoSlots: 5,
+  version: '3.1'
+};

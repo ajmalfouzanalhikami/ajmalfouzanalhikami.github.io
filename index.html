@@ -33,6 +33,7 @@
 <meta name="twitter:image" content="https://ajmalfouzanalhikami.github.io/assets/og.png">
 <meta name="theme-color" content="#12306f">
 <link rel="preload" as="image" href="assets/img/hero.jpg" fetchpriority="high">
+<script src="config.js"></script>
 <script src="i18n.js"></script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -91,8 +92,9 @@
 </script>
 </head>
 <body class="lang-en">
+<canvas id="bg3d" aria-hidden="true"></canvas>
 <div id="bar"></div>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main"><span class="en" data-k="ui-skip">Skip to content</span><span class="ml">ഉള്ളടക്കത്തിലേക്ക് പോകുക</span></a>
 
 <header class="site-head">
   <div class="wrap head-in">
@@ -112,7 +114,7 @@
     </nav>
     <button class="menu-btn" id="menu" aria-label="Sections" aria-expanded="false"><i></i><i></i><i></i></button>
     <div class="lang-sw">
-      <label class="sr" for="lang">Language</label>
+      <label class="sr" for="lang"><span class="en" data-k="ui-lang">Language</span><span class="ml">ഭാഷ</span></label>
       <svg viewBox="0 0 24 24" aria-hidden="true" class="globe"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg>
       <select id="lang" aria-label="Language">
         <option value="en" selected>English</option>
@@ -162,7 +164,7 @@
   </div>
   <div class="scroll-cue" aria-hidden="true"><i></i></div>
 </div>
-<div class="marquee" aria-hidden="true"><div class="track"><span data-k="mq-1">Qur&rsquo;an</span><span data-k="mq-2">Hadith</span><span data-k="mq-3">Seerah</span><span data-k="mq-4">Arabic</span><span data-k="mq-5">Islamic history</span><span data-k="mq-6">Teaching</span><span data-k="mq-7">Writing</span><span data-k="mq-8">Madinah</span><span data-k="mq-9">Kerala</span><span data-k="mq-1">Qur&rsquo;an</span><span data-k="mq-2">Hadith</span><span data-k="mq-3">Seerah</span><span data-k="mq-4">Arabic</span><span data-k="mq-5">Islamic history</span><span data-k="mq-6">Teaching</span><span data-k="mq-7">Writing</span><span data-k="mq-8">Madinah</span><span data-k="mq-9">Kerala</span></div></div>
+<div class="marquee" aria-hidden="true"><div class="track"><span data-k="mq-1"><span class="en">Qur&rsquo;an</span><span class="ml">ഖുർആൻ</span></span><span data-k="mq-2"><span class="en">Hadith</span><span class="ml">ഹദീസ്</span></span><span data-k="mq-3"><span class="en">Seerah</span><span class="ml">സീറ</span></span><span data-k="mq-4"><span class="en">Arabic</span><span class="ml">അറബി</span></span><span data-k="mq-5"><span class="en">Islamic history</span><span class="ml">ഇസ്ലാമിക ചരിത്രം</span></span><span data-k="mq-6"><span class="en">Teaching</span><span class="ml">അധ്യാപനം</span></span><span data-k="mq-7"><span class="en">Writing</span><span class="ml">എഴുത്ത്</span></span><span data-k="mq-8"><span class="en">Madinah</span><span class="ml">മദീന</span></span><span data-k="mq-9"><span class="en">Kerala</span><span class="ml">കേരളം</span></span><span data-k="mq-1"><span class="en">Qur&rsquo;an</span><span class="ml">ഖുർആൻ</span></span><span data-k="mq-2"><span class="en">Hadith</span><span class="ml">ഹദീസ്</span></span><span data-k="mq-3"><span class="en">Seerah</span><span class="ml">സീറ</span></span><span data-k="mq-4"><span class="en">Arabic</span><span class="ml">അറബി</span></span><span data-k="mq-5"><span class="en">Islamic history</span><span class="ml">ഇസ്ലാമിക ചരിത്രം</span></span><span data-k="mq-6"><span class="en">Teaching</span><span class="ml">അധ്യാപനം</span></span><span data-k="mq-7"><span class="en">Writing</span><span class="ml">എഴുത്ത്</span></span><span data-k="mq-8"><span class="en">Madinah</span><span class="ml">മദീന</span></span><span data-k="mq-9"><span class="en">Kerala</span><span class="ml">കേരളം</span></span></div></div>
 
 <section id="about">
   <div class="wrap">
@@ -245,6 +247,7 @@
         <div class="frame"><img src="assets/img/journey.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Ajmal Fouzan Alhikami seated in Masjid an-Nabawi, Madinah"></div>
         <figcaption><span class="en" data-k="journey-16">Masjid an-Nabawi, Madinah</span><span class="ml">മസ്ജിദുന്നബവി, മദീന</span></figcaption>
       </figure></div>
+    <div class="route rv" data-route></div>
   </div>
 </section>
 
@@ -277,6 +280,7 @@
         <div class="body"><span class="en" data-k="teaching-10">Athahseen is an online Qur'an academy run largely by students and graduates of the Islamic University of Madinah. He has taught courses there, and his English talk <em>Let's Eemanify</em> is on its channel.</span><span class="ml">മദീന ഇസ്ലാമിക് യൂണിവേഴ്സിറ്റിയിലെ വിദ്യാർത്ഥികളും ബിരുദധാരികളും നടത്തുന്ന ഓൺലൈൻ ഖുർആൻ അക്കാദമിയാണ് അഥഹ്സീൻ. അവിടെ കോഴ്സുകൾ അവതരിപ്പിച്ചിട്ടുണ്ട്; ഇംഗ്ലീഷ് പ്രഭാഷണം 'Let's Eemanify' അവരുടെ ചാനലിലുണ്ട്.</span></div>
       </details>
     </div>
+    <div class="chart" data-chart></div>
   </div>
 </section>
 
@@ -395,7 +399,7 @@
     </div>
 
     <div class="tabgroup mt">
-      <h3 class="sr">Selected writing</h3>
+      <h3 class="sr"><span class="en" data-k="writing-14">Selected writing</span><span class="ml">തിരഞ്ഞെടുത്ത എഴുത്ത്</span></h3>
       <div class="sec-head"><span class="sec-num">&mdash;</span><h2 style="font-size:1.25rem"><span class="en" data-k="writing-14">Selected writing</span><span class="ml">തിരഞ്ഞെടുത്ത എഴുത്ത്</span></h2><span class="line"></span></div>
       <div class="tabs" role="tablist" aria-label="Filter writing">
         <button class="chip" role="tab" aria-selected="true" data-filter="all"><span class="en" data-k="writing-15">All</span><span class="ml">എല്ലാം</span></button>
@@ -403,17 +407,17 @@
         <button class="chip" role="tab" aria-selected="false" data-filter="en"><span class="en" data-k="writing-17">English</span><span class="ml">ഇംഗ്ലീഷ്</span></button>
       </div>
       <ul class="feed">
-        <li data-cat="ml"><a href="https://deewanbyfouzan.blogspot.com/2026/12/blog-post_23.html" target="_blank" rel="noopener"><span class="ttl-ml">നിശബ്ദതയുടെ ചങ്ങല പൊട്ടിച്ച ബുദ്ധി</span><span class="tag">Deewan &middot; <b>Dec 2026</b></span></a></li>
-        <li data-cat="ml"><a href="https://deewanbyfouzan.blogspot.com/2026/12/blog-post.html" target="_blank" rel="noopener"><span class="ttl-ml">നജ്ദിന്റെ ഹൃദയത്തിലൂടെ: ബുറൈദ യാത്രയുടെ ഒന്നാം ദിനം</span><span class="tag">Deewan &middot; <b>Dec 2026</b></span></a></li>
-        <li data-cat="ml"><a href="https://deewanbyfouzan.blogspot.com/2026/11/organic-spirituality.html" target="_blank" rel="noopener"><span class="ttl-ml">അനാചാരങ്ങളുടെ 'Organic Spirituality' യും സലഫി നവോത്ഥാനത്തിന്റെ ചരിത്രയാഥാർത്ഥ്യവും</span><span class="tag">Deewan &middot; <b>Nov 2026</b></span></a></li>
-        <li data-cat="ml"><a href="https://deewanbyfouzan.blogspot.com/2026/11/blog-post_09.html" target="_blank" rel="noopener"><span class="ttl-ml">കോണിപ്പടിയിലെ ന്യായാസനം</span><span class="tag">Deewan &middot; <b>Nov 2026</b></span></a></li>
-        <li data-cat="ml"><a href="https://deewanbyfouzan.blogspot.com/2026/10/blog-post_19.html" target="_blank" rel="noopener"><span class="ttl-ml">ഇന്ത്യൻ സ്വാതന്ത്ര്യസമരത്തിൽ അഹ്‌ലെ ഹദീസിന്റെ പത്രപ്രവർത്തന സംഭാവനകൾ</span><span class="tag">Deewan &middot; <b>Oct 2026</b></span></a></li>
-        <li data-cat="ml"><a href="https://deewanbyfouzan.blogspot.com/2026/10/blog-post_15.html" target="_blank" rel="noopener"><span class="ttl-ml">വിശുദ്ധ ഹറമിൽ ഇന്നും ദർസ് തുടരുന്ന ഇന്ത്യൻ പണ്ഡിതൻ: ശൈഖ് വസ്വിയുല്ലാഹ് അബ്ബാസ്</span><span class="tag">Deewan &middot; <b>Oct 2026</b></span></a></li>
-        <li data-cat="ml"><a href="https://deewanbyfouzan.blogspot.com/2026/09/blog-post_13.html" target="_blank" rel="noopener"><span class="ttl-ml">മുഹമ്മദ് നബി (സ്വ) ഒരു വ്യാജനായിരുന്നുവെങ്കിൽ...</span><span class="tag">Deewan &middot; <b>Sep 2026</b></span></a></li>
-        <li data-cat="en"><a href="https://medium.com/@commonm414/the-godless-engine-how-science-lost-its-soul-and-why-it-needs-divine-guidance-926c1ae854ab" target="_blank" rel="noopener"><span class="ttl-en">The Godless Engine: How Science Lost Its Soul and Why It Needs Divine Guidance</span><span class="tag">Medium &middot; <b>Jul 2026</b></span></a></li>
-        <li data-cat="en"><a href="https://medium.com/@commonm414/the-indo-islamic-synthesis-what-islam-gave-to-india-4ce064a70bef" target="_blank" rel="noopener"><span class="ttl-en">The Indo-Islamic Synthesis: What Islam Gave to India</span><span class="tag">Medium &middot; <b>Jun 2026</b></span></a></li>
-        <li data-cat="en"><a href="https://medium.com/@commonm414/the-epic-survival-of-damon-the-malabar-slaves-bec220968863" target="_blank" rel="noopener"><span class="ttl-en">The Epic Survival of Damon, the Malabar Slave</span><span class="tag">Medium &middot; <b>Apr 2026</b></span></a></li>
-        <li data-cat="en"><a href="https://medium.com/@commonm414/hate-speech-hijacks-your-brains-empathy-the-alarming-science-and-solutions-a2abdaa09197" target="_blank" rel="noopener"><span class="ttl-en">Hate Speech Hijacks Your Brains Empathy: The Alarming Science and Solutions</span><span class="tag">Medium &middot; <b>May 2025</b></span></a></li>
+        <li data-cat="ml"><a href="https://deewanbyfouzan.blogspot.com/2026/12/blog-post_23.html" target="_blank" rel="noopener"><span class="ttl-ml">നിശബ്ദതയുടെ ചങ്ങല പൊട്ടിച്ച ബുദ്ധി</span><span class="tag">Deewan &middot; <b data-month="2026-12">Dec 2026</b></span></a></li>
+        <li data-cat="ml"><a href="https://deewanbyfouzan.blogspot.com/2026/12/blog-post.html" target="_blank" rel="noopener"><span class="ttl-ml">നജ്ദിന്റെ ഹൃദയത്തിലൂടെ: ബുറൈദ യാത്രയുടെ ഒന്നാം ദിനം</span><span class="tag">Deewan &middot; <b data-month="2026-12">Dec 2026</b></span></a></li>
+        <li data-cat="ml"><a href="https://deewanbyfouzan.blogspot.com/2026/11/organic-spirituality.html" target="_blank" rel="noopener"><span class="ttl-ml">അനാചാരങ്ങളുടെ 'Organic Spirituality' യും സലഫി നവോത്ഥാനത്തിന്റെ ചരിത്രയാഥാർത്ഥ്യവും</span><span class="tag">Deewan &middot; <b data-month="2026-11">Nov 2026</b></span></a></li>
+        <li data-cat="ml"><a href="https://deewanbyfouzan.blogspot.com/2026/11/blog-post_09.html" target="_blank" rel="noopener"><span class="ttl-ml">കോണിപ്പടിയിലെ ന്യായാസനം</span><span class="tag">Deewan &middot; <b data-month="2026-11">Nov 2026</b></span></a></li>
+        <li data-cat="ml"><a href="https://deewanbyfouzan.blogspot.com/2026/10/blog-post_19.html" target="_blank" rel="noopener"><span class="ttl-ml">ഇന്ത്യൻ സ്വാതന്ത്ര്യസമരത്തിൽ അഹ്‌ലെ ഹദീസിന്റെ പത്രപ്രവർത്തന സംഭാവനകൾ</span><span class="tag">Deewan &middot; <b data-month="2026-10">Oct 2026</b></span></a></li>
+        <li data-cat="ml"><a href="https://deewanbyfouzan.blogspot.com/2026/10/blog-post_15.html" target="_blank" rel="noopener"><span class="ttl-ml">വിശുദ്ധ ഹറമിൽ ഇന്നും ദർസ് തുടരുന്ന ഇന്ത്യൻ പണ്ഡിതൻ: ശൈഖ് വസ്വിയുല്ലാഹ് അബ്ബാസ്</span><span class="tag">Deewan &middot; <b data-month="2026-10">Oct 2026</b></span></a></li>
+        <li data-cat="ml"><a href="https://deewanbyfouzan.blogspot.com/2026/09/blog-post_13.html" target="_blank" rel="noopener"><span class="ttl-ml">മുഹമ്മദ് നബി (സ്വ) ഒരു വ്യാജനായിരുന്നുവെങ്കിൽ...</span><span class="tag">Deewan &middot; <b data-month="2026-09">Sep 2026</b></span></a></li>
+        <li data-cat="en"><a href="https://medium.com/@commonm414/the-godless-engine-how-science-lost-its-soul-and-why-it-needs-divine-guidance-926c1ae854ab" target="_blank" rel="noopener"><span class="ttl-en">The Godless Engine: How Science Lost Its Soul and Why It Needs Divine Guidance</span><span class="tag">Medium &middot; <b data-month="2026-07">Jul 2026</b></span></a></li>
+        <li data-cat="en"><a href="https://medium.com/@commonm414/the-indo-islamic-synthesis-what-islam-gave-to-india-4ce064a70bef" target="_blank" rel="noopener"><span class="ttl-en">The Indo-Islamic Synthesis: What Islam Gave to India</span><span class="tag">Medium &middot; <b data-month="2026-06">Jun 2026</b></span></a></li>
+        <li data-cat="en"><a href="https://medium.com/@commonm414/the-epic-survival-of-damon-the-malabar-slaves-bec220968863" target="_blank" rel="noopener"><span class="ttl-en">The Epic Survival of Damon, the Malabar Slave</span><span class="tag">Medium &middot; <b data-month="2026-04">Apr 2026</b></span></a></li>
+        <li data-cat="en"><a href="https://medium.com/@commonm414/hate-speech-hijacks-your-brains-empathy-the-alarming-science-and-solutions-a2abdaa09197" target="_blank" rel="noopener"><span class="ttl-en">Hate Speech Hijacks Your Brains Empathy: The Alarming Science and Solutions</span><span class="tag">Medium &middot; <b data-month="2025-05">May 2025</b></span></a></li>
       </ul>
     </div>
   </div>
@@ -422,6 +426,7 @@
 <section id="talks">
   <div class="wrap">
     <div class="sec-head rv"><span class="sec-num">08</span><h2><span class="en" data-k="talks-1">Talks and appearances</span><span class="ml">പ്രഭാഷണങ്ങളും പരിപാടികളും</span></h2><span class="line"></span></div>
+    <div class="videos" data-videos hidden></div>
     <div class="prose rv" style="margin-bottom:26px">
       <p class="en" data-k="talks-p1">He speaks mostly in Malayalam, in Kerala and in the Gulf, on history, on scholarship and on the questions his audience is actually asking.</p>
       <p class="ml">പ്രധാനമായും മലയാളത്തിൽ, കേരളത്തിലും ഗൾഫിലും — ചരിത്രം, പാണ്ഡിത്യം, സദസ്സിന്റെ യഥാർത്ഥ ചോദ്യങ്ങൾ എന്നിവയെക്കുറിച്ച്.</p>
@@ -438,11 +443,11 @@
         <button class="chip" role="tab" aria-selected="false" data-filter="talk"><span class="en" data-k="talks-6">Talks</span><span class="ml">പ്രഭാഷണങ്ങൾ</span></button>
       </div>
       <ul class="feed">
-        <li data-cat="class"><a href="https://www.youtube.com/@WisdomGlobalTV" target="_blank" rel="noopener"><span><span class="en" data-k="talks-7"><em>Muhammad &#65018;: Life and Message</em> — a 103-part Seerah series on Wisdom Vengara TV</span><span class="ml">'മുഹമ്മദ് നബി &#65018; ജീവിതവും സന്ദേശവും' — വിസ്ഡം വെങ്ങാര ടിവിയിലെ 103 ഭാഗ സീറ ക്ലാസ്</span></span><span class="tag"><b>Class</b> &middot; 2022&ndash;2025</span></a></li>
-        <li data-cat="panel"><a href="https://www.youtube.com/@Dialogue_TV" target="_blank" rel="noopener"><span><span class="en" data-k="talks-8"><em>Wisdom Spotlight</em> — panellist on the current-affairs programme</span><span class="ml">'വിസ്ഡം സ്പോട്ട്ലൈറ്റ്' — സമകാലിക വിഷയ ചർച്ചയിൽ പാനലിസ്റ്റ്</span></span><span class="tag"><b>Panel</b> &middot; Dialogue TV</span></a></li>
-        <li data-cat="talk"><a href="https://athahseen.com" target="_blank" rel="noopener"><span><span class="en" data-k="talks-9"><em>Let's Eemanify</em> — a talk in English</span><span class="ml">'Let's Eemanify' — ഇംഗ്ലീഷ് പ്രഭാഷണം</span></span><span class="tag"><b>Talk</b> &middot; Athahseen</span></a></li>
-        <li data-cat="talk"><a href="https://www.youtube.com/@WisdomGlobalTV" target="_blank" rel="noopener"><span><span class="en" data-k="talks-10">Lectures and programmes with the Wisdom network, in Kerala and the Gulf</span><span class="ml">വിസ്ഡം നെറ്റ്വർക്കിനൊപ്പം കേരളത്തിലും ഗൾഫിലും ക്ലാസുകളും പരിപാടികളും</span></span><span class="tag"><b>Talk</b> &middot; Wisdom</span></a></li>
-        <li data-cat="talk"><a href="https://www.youtube.com/@MadinahJournal" target="_blank" rel="noopener"><span><span class="en" data-k="talks-11">Films and interviews for Madinah Journal</span><span class="ml">മദീന ജേണലിനുവേണ്ടിയുള്ള ദൃശ്യങ്ങളും അഭിമുഖങ്ങളും</span></span><span class="tag"><b>Film</b> &middot; Madinah Journal</span></a></li>
+        <li data-cat="class"><a href="https://www.youtube.com/@WisdomGlobalTV" target="_blank" rel="noopener"><span><span class="en" data-k="talks-7"><em>Muhammad &#65018;: Life and Message</em> — a 103-part Seerah series on Wisdom Vengara TV</span><span class="ml">'മുഹമ്മദ് നബി &#65018; ജീവിതവും സന്ദേശവും' — വിസ്ഡം വെങ്ങാര ടിവിയിലെ 103 ഭാഗ സീറ ക്ലാസ്</span></span><span class="tag"><b data-k="badge-class"><span class="en">Class</span><span class="ml">ക്ലാസ്</span></b> &middot; 2022&ndash;2025</span></a></li>
+        <li data-cat="panel"><a href="https://www.youtube.com/@Dialogue_TV" target="_blank" rel="noopener"><span><span class="en" data-k="talks-8"><em>Wisdom Spotlight</em> — panellist on the current-affairs programme</span><span class="ml">'വിസ്ഡം സ്പോട്ട്ലൈറ്റ്' — സമകാലിക വിഷയ ചർച്ചയിൽ പാനലിസ്റ്റ്</span></span><span class="tag"><b data-k="badge-panel"><span class="en">Panel</span><span class="ml">പാനൽ</span></b> &middot; Dialogue TV</span></a></li>
+        <li data-cat="talk"><a href="https://athahseen.com" target="_blank" rel="noopener"><span><span class="en" data-k="talks-9"><em>Let's Eemanify</em> — a talk in English</span><span class="ml">'Let's Eemanify' — ഇംഗ്ലീഷ് പ്രഭാഷണം</span></span><span class="tag"><b data-k="badge-talk"><span class="en">Talk</span><span class="ml">പ്രഭാഷണം</span></b> &middot; Athahseen</span></a></li>
+        <li data-cat="talk"><a href="https://www.youtube.com/@WisdomGlobalTV" target="_blank" rel="noopener"><span><span class="en" data-k="talks-10">Lectures and programmes with the Wisdom network, in Kerala and the Gulf</span><span class="ml">വിസ്ഡം നെറ്റ്വർക്കിനൊപ്പം കേരളത്തിലും ഗൾഫിലും ക്ലാസുകളും പരിപാടികളും</span></span><span class="tag"><b data-k="badge-talk"><span class="en">Talk</span><span class="ml">പ്രഭാഷണം</span></b> &middot; Wisdom</span></a></li>
+        <li data-cat="talk"><a href="https://www.youtube.com/@MadinahJournal" target="_blank" rel="noopener"><span><span class="en" data-k="talks-11">Films and interviews for Madinah Journal</span><span class="ml">മദീന ജേണലിനുവേണ്ടിയുള്ള ദൃശ്യങ്ങളും അഭിമുഖങ്ങളും</span></span><span class="tag"><b data-k="badge-film"><span class="en">Film</span><span class="ml">ചലച്ചിത്രം</span></b> &middot; Madinah Journal</span></a></li>
       </ul>
     </div>
   </div>
@@ -530,7 +535,7 @@
 <section id="contact" class="contact">
   <div class="wrap">
     <h2 class="rv"><span class="en" data-k="contact-1">Invitations, teaching, writing</span><span class="ml">ക്ഷണങ്ങൾ, അധ്യാപനം, എഴുത്ത്</span></h2>
-    <p class="rv en">For classes, programmes, interviews, or permission to republish his writing, the surest route is a direct message on Instagram. The WhatsApp channel carries new work as it appears.</p>
+    <p class="rv"><span class="en" data-k="contact-p">For classes, programmes, interviews, or permission to republish his writing, the surest route is a direct message on Instagram. The WhatsApp channel carries new work as it appears.</span><span class="ml">ക്ലാസുകൾ, പരിപാടികൾ, അഭിമുഖങ്ങൾ എന്നിവയ്ക്കോ അദ്ദേഹത്തിന്റെ എഴുത്ത് വീണ്ടും പ്രസിദ്ധീകരിക്കാനുള്ള അനുവാദത്തിനോ, ഏറ്റവും ഉറപ്പുള്ള വഴി ഇൻസ്റ്റാഗ്രാമിൽ നേരിട്ട് സന്ദേശം അയക്കുന്നതാണ്. പുതിയ രചനകൾ വന്നതും വാട്ട്സ്ആപ്പ് ചാനലിൽ ഉണ്ടാകും.</span></p>
     <p class="rv ml">ക്ലാസുകൾ, പരിപാടികൾ, അഭിമുഖങ്ങൾ, എഴുത്ത് പുനഃപ്രസിദ്ധീകരിക്കാനുള്ള അനുമതി — ഇവയ്ക്ക് ഏറ്റവും എളുപ്പവഴി ഇൻസ്റ്റാഗ്രാം ഡയറക്ട് മെസ്സേജാണ്. പുതിയ എഴുത്ത് വാട്ട്സ്ആപ്പ് ചാനലിൽ വരും.</p>
     <div class="btns rv">
       <a class="btn solid" href="https://www.instagram.com/fouzan_elhikami/" target="_blank" rel="noopener"><span class="en" data-k="contact-2">Message on Instagram</span><span class="ml">ഇൻസ്റ്റാഗ്രാമിൽ സന്ദേശം</span></a>
@@ -576,6 +581,10 @@
 <button id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="videos.js" defer></script>
+<script src="motion.js" defer></script>
+<script type="module" src="scene3d.js"></script>
 <script src="app.js" defer></script>
 </body>
 </html>
