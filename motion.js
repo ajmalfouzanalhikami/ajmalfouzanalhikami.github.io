@@ -269,6 +269,31 @@
     if (!reduce) requestAnimationFrame(loop);
   }
 
+
+  /* ---------- 8. pause motion: one control, keyboard reachable ---------- */
+  function pauseButton() {
+    if (document.querySelector('.pause-motion')) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pause-motion';
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span class="pm-on" aria-hidden="true">&#10073;&#10073;</span><span class="pm-off" aria-hidden="true">&#9654;</span><span class="pm-txt">Pause motion</span>';
+    document.body.appendChild(b);
+    var stopped = false;
+    b.addEventListener('click', function () {
+      stopped = !stopped;
+      document.documentElement.classList.toggle('motion-paused', stopped);
+      b.setAttribute('aria-pressed', stopped ? 'true' : 'false');
+      var t = b.querySelector('.pm-txt');
+      if (t) t.textContent = stopped ? (t.getAttribute('data-off') || 'Resume motion') : (t.getAttribute('data-on') || 'Pause motion');
+      if (window.__lenis) stopped ? window.__lenis.stop() : window.__lenis.start();
+      window.dispatchEvent(new Event('motionpref'));
+    });
+    var lab = b.querySelector('.pm-txt');
+    lab.setAttribute('data-on', 'Pause motion');
+    lab.setAttribute('data-off', 'Resume motion');
+  }
+
   var F = (window.SITE_CONFIG && window.SITE_CONFIG.features) || {};
   function on(k) { return F[k] !== false; }
   function smooth() {
@@ -286,6 +311,7 @@
     if (on('classChart')) chart();
     if (on('popCards')) pops();
     if (on('skillsOrbit')) orbit();
+    pauseButton();
     if (window.applyLang) window.applyLang(document.documentElement.getAttribute('lang') || 'en');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

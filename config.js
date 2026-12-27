@@ -36,5 +36,20 @@ window.SITE_CONFIG = {
     cacheMinutes: 60
   },
   videoSlots: 5,
-  version: '3.1'
+  version: '3.2'
 };
+
+/* Debug overrides, useful for checking the fallbacks:
+   ?nofx=world3d,reveals  switches those features off
+   ?onlyfx=world3d        switches everything else off
+   Nothing here changes the shipped defaults. */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    var off = (q.get('nofx') || '').split(',').filter(Boolean);
+    var only = (q.get('onlyfx') || '').split(',').filter(Boolean);
+    var f = window.SITE_CONFIG.features;
+    if (only.length) Object.keys(f).forEach(function (k) { f[k] = only.indexOf(k) !== -1; });
+    off.forEach(function (k) { if (k in f) f[k] = false; });
+  } catch (e) {}
+})();
