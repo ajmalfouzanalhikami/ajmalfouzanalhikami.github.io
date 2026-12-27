@@ -16,6 +16,7 @@ window.SITE_CONFIG = {
     pointerFx: true,      /* desktop spotlight and magnetic buttons */
     magnetic: true,
     grain: true,          /* film grain overlay */
+    pwa: true,            /* install prompt, only when the browser offers it */
     scramble: true,       /* Latin-script headings only, never Arabic, Urdu, Malayalam or Tamil */
     tilt: true,           /* phone tilt, asks permission on first tap */
 
@@ -27,8 +28,20 @@ window.SITE_CONFIG = {
     certificates: false,  /* needs the certificates themselves */
     splat: false,         /* needs a Gaussian splat scan */
     askMe: true,          /* local answer engine, no key, no external call */
-    sound: false,         /* muted by default */
-    commandMenu: false,
+    sound: true,          /* silent until the speaker button is tapped */
+    commandMenu: true,    /* Cmd/Ctrl-K jump menu */
+    radialMenu: true,     /* round menu on small screens */
+    nameRing: true,       /* rotating name ring above the footer */
+    fillHead: true,       /* outline headings that fill on arrival */
+    extrude: true,        /* layered numerals on the hero stats */
+    glass: true,          /* frosted panels on the talk cards */
+    cursorTrail: true,    /* desktop pointer trail */
+    particleWave: true,   /* dot wave in the contact band */
+    stickers: true,       /* draggable tile discs in the contact band */
+    beforeAfter: true,    /* untreated / treated comparison in the gallery */
+    haptics: true,        /* short tap feedback where the phone supports it */
+    editPanel: true,      /* ?edit=1 opens the copy-editing panel */
+    galleryCylinder: true, /* the ten photographs arranged in a turning ring */
     recruiterMode: true
   },
   /* live widgets read public feeds, no account, cached in the browser */

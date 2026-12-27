@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Ajmal Fouzan Alhikami</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css">
+<style>
+  .nf{min-height:100vh;display:grid;place-items:center;background:var(--deep);color:var(--on-deep);padding:40px 20px;
+    background-image:radial-gradient(700px 400px at 70% 10%,rgba(15,139,134,.28),transparent 60%),
+      radial-gradient(600px 420px at 10% 90%,rgba(180,70,42,.22),transparent 60%)}
+  .nf-in{max-width:620px;text-align:center}
+  .nf h1{font-family:var(--serif);font-size:clamp(2rem,6vw,3.2rem);font-weight:400;margin:0 0 10px}
+  .nf p{color:var(--on-deep-soft);margin:0 0 26px;line-height:1.7}
+  .nf a.btn{display:inline-block;margin-top:8px}
+  .game{margin:34px auto 0;max-width:320px}
+  .game-h{font-family:var(--sans);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--on-deep-soft);margin:0 0 12px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .tile{aspect-ratio:1;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);
+    cursor:pointer;display:grid;place-items:center;font-size:1.3rem;color:var(--on-deep);transition:transform .25s,background .25s}
+  .tile::before{content:"✦";opacity:.35;font-size:.9rem}
+  .tile.on{background:var(--accent-2);transform:scale(1.04)}
+  .tile.on::before{opacity:1;content:attr(data-sym);font-size:1.4rem}
+  .tile.done{background:var(--accent);opacity:.85}
+  .tile.done::before{opacity:1;content:attr(data-sym);font-size:1.4rem}
+  .game-o{margin:12px 0 0;font-family:var(--sans);font-size:.7rem;letter-spacing:.1em;color:var(--on-deep-soft);min-height:1.2em}
+</style>
+</head>
+<body>
+<main class="nf">
+  <div class="nf-in">
+    <h1>This page is not on the map</h1>
+    <p>The address you followed does not exist on this site. Everything about Ajmal Fouzan Alhikami is one page back.</p>
+    <a class="btn" href="/">Back to the site</a>
+    <div class="game">
+      <p class="game-h">While you are here — match the four tiles</p>
+      <div class="tiles" id="tiles"></div>
+      <p class="game-o" id="out" aria-live="polite"></p>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  var syms = ['✦', '❖', '✧', '✶'];
+  var deck = syms.concat(syms).sort(function () { return Math.random() - 0.5; });
+  var host = document.getElementById('tiles'), out = document.getElementById('out');
+  var open = [], found = 0, lock = false;
+  deck.forEach(function (s) {
+    var b = document.createElement('button');
+    b.className = 'tile';
+    b.type = 'button';
+    b.setAttribute('data-sym', s);
+    b.setAttribute('aria-label', 'tile');
+    host.appendChild(b);
+  });
+  host.addEventListener('click', function (e) {
+    var t = e.target.closest('.tile');
+    if (!t || lock || t.classList.contains('on') || t.classList.contains('done')) return;
+    t.classList.add('on');
+    open.push(t);
+    if (open.length === 2) {
+      if (open[0].getAttribute('data-sym') === open[1].getAttribute('data-sym')) {
+        open.forEach(function (x) { x.classList.remove('on'); x.classList.add('done'); });
+        found++; open = [];
+        if (found === 4) out.textContent = 'All four matched. The page still is not here, but nicely done.';
+      } else {
+        lock = true;
+        setTimeout(function () {
+          open.forEach(function (x) { x.classList.remove('on'); });
+          open = []; lock = false;
+        }, 650);
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -816,3 +816,12 @@ html.simple .pcanvas,html.no-reveals .pcanvas{display:none}
 @keyframes grainShift{0%{transform:translate(0,0)}33%{transform:translate(-2%,1%)}66%{transform:translate(1%,-2%)}100%{transform:translate(0,0)}}
 @media (prefers-reduced-motion:reduce){.grain{animation:none;opacity:.035}}
 html.simple .grain{display:none}
+
+/* placeholder blocks awaiting his material — visibly marked, never invented */
+.ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.ph-card{position:relative;padding:22px;border:1px dashed var(--line-2);border-radius:16px;background:color-mix(in srgb,var(--surface) 80%,transparent)}
+.ph-tag{display:inline-block;margin-bottom:10px;padding:5px 10px;border-radius:999px;background:var(--accent-2);color:#fff;
+  font-family:var(--sans);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase}
+.ph-card p{margin:0;color:var(--ink-soft);line-height:1.65;font-size:.95rem}
+html[lang="ml"] .ph-tag,html[lang="ta"] .ph-tag,html[lang="ar"] .ph-tag,html[lang="ur"] .ph-tag{letter-spacing:0;text-transform:none;font-size:.68rem}
+@media (max-width:700px){.ph-grid{grid-template-columns:1fr}}

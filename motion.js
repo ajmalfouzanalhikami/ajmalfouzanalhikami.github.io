@@ -455,15 +455,24 @@
     function start() {
       if (started) return; started = true;
       build();
+      document.documentElement.setAttribute('data-pp', String(parts.length));
       if (!parts.length) { cv.remove(); return; }
       t0 = performance.now();
       raf = requestAnimationFrame(frame);
     }
-    if (!('IntersectionObserver' in window)) { return; }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { start(); io.unobserve(fig); } });
-    }, { threshold: 0.25 });
-    io.observe(fig);
+    /* fire as soon as any part of the portrait is on screen, and keep a scroll
+       fallback in case the observer misses it */
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { start(); io.unobserve(fig); } });
+      }, { threshold: 0.01, rootMargin: '0px 0px -8% 0px' });
+      io.observe(fig);
+    }
+    window.addEventListener('scroll', function () {
+      if (started) return;
+      var r = fig.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92 && r.bottom > 0) start();
+    }, { passive: true });
   }
 
 
@@ -568,21 +577,54 @@
     g.setAttribute('aria-hidden', 'true');
     document.body.appendChild(g);
   }
+
+  /* ---------- 16. PWA: offer the install when the browser allows it ---------- */
+  function pwa() {
+    if (!on('pwa')) return;
+    var deferred = null;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'install-app pause-motion';
+    b.hidden = true;
+    b.style.insetInlineStart = '16px';
+    b.style.insetInlineEnd = 'auto';
+    b.style.bottom = '112px';
+    b.innerHTML = '<span class="pm-txt">Install app</span>';
+    document.body.appendChild(b);
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferred = e;
+      b.hidden = false;
+    });
+    b.addEventListener('click', function () {
+      if (!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function () { b.hidden = true; deferred = null; });
+    });
+    window.addEventListener('appinstalled', function () { b.hidden = true; });
+  }
+
   function scramble() {
     var LATIN = { en: 1, fr: 1, es: 1 };
-    if (!LATIN[document.documentElement.getAttribute('lang') || 'en']) return;
     var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*';
+    function isLatin(s) { return /^[\p{Script=Latin}\p{N}\p{P}\p{Zs}]+$/u.test(s); }
     var targets = $$('.sec-head h2 .en, .hero h1 span span, .vid-title');
     targets.forEach(function (el) {
-      var text = el.textContent;
-      if (!text || text.length > 60) return;
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
           if (!e.isIntersecting) return;
           io.unobserve(el);
+          /* read the text now, not at boot: the language may have changed since */
+          var lang = document.documentElement.getAttribute('lang') || 'en';
+          var text = el.textContent;
+          if (!LATIN[lang] || !text || text.length > 60 || !isLatin(text)) return;
           var t0 = null, dur = 700;
           function step(ts) {
             if (!t0) t0 = ts;
+            /* if the language switched mid-animation, stop and leave the translation alone */
+            if ((document.documentElement.getAttribute('lang') || 'en') !== lang || el.textContent !== last) {
+              el.textContent = text; return;
+            }
             var p = Math.min(1, (ts - t0) / dur);
             var keep = Math.floor(p * text.length);
             var out = '';
@@ -592,8 +634,10 @@
               else out += chars[Math.floor(Math.random() * chars.length)];
             }
             el.textContent = out;
+            last = out;
             if (p < 1) requestAnimationFrame(step); else el.textContent = text;
           }
+          var last = text;
           requestAnimationFrame(step);
         });
       }, { threshold: 0.4 });
@@ -628,6 +672,7 @@
     if (on('pointerFx')) pointerFx();
     if (on('grain')) grain();
     if (on('scramble')) scramble();
+    pwa();
     if (window.applyLang) window.applyLang(document.documentElement.getAttribute('lang') || 'en');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
