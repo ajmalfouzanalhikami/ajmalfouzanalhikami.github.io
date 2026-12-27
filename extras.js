@@ -754,13 +754,13 @@
 
   /* ---------- 24. the control labels I added, in all seven languages ---------- */
   var LBL = {
-    en: { menu: 'Menu', turn: 'Turn the ring', prev: 'Previous', next: 'Next', close: 'Close', untreated: 'Untreated', treated: 'Gallery treatment', qr: 'QR code for this site', play: 'Play the first talk', subj: 'Subjects' },
-    ml: { menu: 'മെനു', turn: 'വളയം തിരിക്കുക', prev: 'മുമ്പത്തേത്', next: 'അടുത്തത്', close: 'അടയ്ക്കുക', untreated: 'യഥാർത്ഥ ചിത്രം', treated: 'ഗാലറി രൂപം', qr: 'ഈ സൈറ്റിന്റെ QR കോഡ്', play: 'ആദ്യ പ്രഭാഷണം കാണുക', subj: 'വിഷയങ്ങൾ' },
-    ar: { menu: 'القائمة', turn: 'أدر الحلقة', prev: 'السابق', next: 'التالي', close: 'إغلاق', untreated: 'الصورة الأصلية', treated: 'معالجة المعرض', qr: 'رمز QR لهذا الموقع', play: 'شاهد أول محاضرة', subj: 'المواد' },
-    ur: { menu: 'مینو', turn: 'حلقہ گھمائیں', prev: 'پچھلا', next: 'اگلا', close: 'بند کریں', untreated: 'اصل تصویر', treated: 'گیلری شکل', qr: 'اس سائٹ کا QR کوڈ', play: 'پہلا لیکچر دیکھیں', subj: 'موضوعات' },
-    ta: { menu: 'பட்டி', turn: 'வளையத்தை சுழற்று', prev: 'முந்தைய', next: 'அடுத்த', close: 'மூடு', untreated: 'அசல் படம்', treated: 'காட்சி வடிவம்', qr: 'இந்த தளத்தின் QR குறியீடு', play: 'முதல் உரையைப் பார்', subj: 'பாடங்கள்' },
-    fr: { menu: 'Menu', turn: 'Tourner l\u2019anneau', prev: 'Précédent', next: 'Suivant', close: 'Fermer', untreated: 'Photo d\u2019origine', treated: 'Traitement galerie', qr: 'Code QR de ce site', play: 'Voir la première intervention', subj: 'Sujets' },
-    es: { menu: 'Menú', turn: 'Girar el anillo', prev: 'Anterior', next: 'Siguiente', close: 'Cerrar', untreated: 'Foto original', treated: 'Tratamiento de galería', qr: 'Código QR de este sitio', play: 'Ver la primera charla', subj: 'Materias' }
+    en: { menu: 'Menu', pause: 'Pause motion', simple: 'Simple view', install: 'Install app', turn: 'Turn the ring', prev: 'Previous', next: 'Next', close: 'Close', untreated: 'Untreated', treated: 'Gallery treatment', qr: 'QR code for this site', play: 'Play the first talk', subj: 'Subjects' },
+    ml: { menu: 'മെനു', pause: 'ചലനം നിർത്തുക', simple: 'ലളിത ദൃശ്യം', install: 'ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക', turn: 'വളയം തിരിക്കുക', prev: 'മുമ്പത്തേത്', next: 'അടുത്തത്', close: 'അടയ്ക്കുക', untreated: 'യഥാർത്ഥ ചിത്രം', treated: 'ഗാലറി രൂപം', qr: 'ഈ സൈറ്റിന്റെ QR കോഡ്', play: 'ആദ്യ പ്രഭാഷണം കാണുക', subj: 'വിഷയങ്ങൾ' },
+    ar: { menu: 'القائمة', pause: 'إيقاف الحركة', simple: 'عرض مبسّط', install: 'تثبيت التطبيق', turn: 'أدر الحلقة', prev: 'السابق', next: 'التالي', close: 'إغلاق', untreated: 'الصورة الأصلية', treated: 'معالجة المعرض', qr: 'رمز QR لهذا الموقع', play: 'شاهد أول محاضرة', subj: 'المواد' },
+    ur: { menu: 'مینو', pause: 'حرکت روکیں', simple: 'سادہ منظر', install: 'ایپ انسٹال کریں', turn: 'حلقہ گھمائیں', prev: 'پچھلا', next: 'اگلا', close: 'بند کریں', untreated: 'اصل تصویر', treated: 'گیلری شکل', qr: 'اس سائٹ کا QR کوڈ', play: 'پہلا لیکچر دیکھیں', subj: 'موضوعات' },
+    ta: { menu: 'பட்டி', pause: 'இயக்கத்தை நிறுத்து', simple: 'எளிய காட்சி', install: 'செயலியை நிறுவு', turn: 'வளையத்தை சுழற்று', prev: 'முந்தைய', next: 'அடுத்த', close: 'மூடு', untreated: 'அசல் படம்', treated: 'காட்சி வடிவம்', qr: 'இந்த தளத்தின் QR குறியீடு', play: 'முதல் உரையைப் பார்', subj: 'பாடங்கள்' },
+    fr: { menu: 'Menu', pause: 'Mettre en pause', simple: 'Vue simple', install: 'Installer l\u2019app', turn: 'Tourner l\u2019anneau', prev: 'Précédent', next: 'Suivant', close: 'Fermer', untreated: 'Photo d\u2019origine', treated: 'Traitement galerie', qr: 'Code QR de ce site', play: 'Voir la première intervention', subj: 'Sujets' },
+    es: { menu: 'Menú', pause: 'Pausar movimiento', simple: 'Vista simple', install: 'Instalar la app', turn: 'Girar el anillo', prev: 'Anterior', next: 'Siguiente', close: 'Cerrar', untreated: 'Foto original', treated: 'Tratamiento de galería', qr: 'Código QR de este sitio', play: 'Ver la primera charla', subj: 'Materias' }
   };
   function labelFor(k) {
     var l = document.documentElement.getAttribute('lang') || 'en';
@@ -780,6 +780,11 @@
     var qr = q('.x-qr img'); if (qr) qr.alt = labelFor('qr');
     var reel = q('.x-reel .fr'); if (reel) reel.setAttribute('aria-label', labelFor('play'));
     var orb = q('.x-bento .orbit'); if (orb) orb.setAttribute('aria-label', labelFor('subj'));
+    var pm = q('.pause-motion:not(.simple-toggle):not(.install-app) .pm-txt'); if (pm) pm.textContent = labelFor('pause');
+    var st = q('.simple-toggle .pm-txt'); if (st) st.textContent = labelFor('simple');
+    var ia = q('.install-app .pm-txt'); if (ia) ia.textContent = labelFor('install');
+    var l2 = document.documentElement.getAttribute('lang') || 'en';
+    if (document.body) document.body.className = document.body.className.replace(/\blang-[a-z]{2}\b/g, '').trim() + ' lang-' + l2;
     var tod = q('.x-tod'); if (tod) { var t = tod.querySelector('.x-tod-t'); if (t) { var l = document.documentElement.getAttribute('lang') || 'en'; var A = { en: 'Available', ml: 'ലഭ്യം', ar: 'متاح', ur: 'دستیاب', ta: 'கிடைக்கிறது', fr: 'Disponible', es: 'Disponible' }; t.textContent = A[l] || A.en; } }
   }
 

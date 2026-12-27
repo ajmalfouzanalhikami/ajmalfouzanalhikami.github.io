@@ -98,4 +98,10 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://ajmalfouzanalhikami.github.io/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ajmalfouzanalhikami.github.io/"/>
   </url>
+  <url>
+    <loc>https://ajmalfouzanalhikami.github.io/en/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
