@@ -86,12 +86,15 @@
     var cols = digits.map(function (d) {
       var col = document.createElement('span');
       col.className = 'odo-col';
+      col.style.cssText = 'display:inline-block;height:1em;overflow:hidden;vertical-align:bottom';
       var strip = document.createElement('span');
       strip.className = 'odo-strip';
+      strip.style.cssText = 'display:block;transition:transform 1.7s cubic-bezier(.16,1,.3,1)';
       for (var c2 = 0; c2 < 3; c2++) {
         for (var i = 0; i <= 9; i++) {
           var n = document.createElement('span');
           n.textContent = String(i);
+          n.style.cssText = 'display:block;height:1em;line-height:1';
           strip.appendChild(n);
         }
       }
@@ -218,6 +221,54 @@
     figs.forEach(function (f) { io.observe(f); });
   }
 
+
+  /* ---------- 7. skills orbit: his subjects, on a draggable 3D ring ---------- */
+  function orbit() {
+    var host = $('[data-orbit]');
+    if (!host) return;
+    var src = $$('.marquee .track > span').slice(0, 9);
+    if (!src.length) return;
+    var inner = document.createElement('div');
+    inner.className = 'orbit-inner';
+    host.appendChild(inner);
+    var items = src.map(function (s) {
+      var el = document.createElement('span');
+      el.className = 'orbit-label';
+      el.innerHTML = s.innerHTML;
+      if (s.getAttribute('data-k')) el.setAttribute('data-k', s.getAttribute('data-k'));
+      inner.appendChild(el);
+      return el;
+    });
+    var R = Math.min(270, Math.max(150, host.clientWidth * 0.34)), rot = 0, vel = 0.0016, drag = false, lastX = 0, t0 = performance.now();
+    function place() {
+      var n = items.length;
+      items.forEach(function (el, i) {
+        var a = rot + (i / n) * Math.PI * 2;
+        var x = Math.sin(a) * R;
+        var z = Math.cos(a) * R;
+        var y = Math.sin(a * 2) * 38;
+        var s = (z + R) / (2 * R);
+        el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) scale(' + (0.58 + s * 0.5).toFixed(3) + ')';
+        el.style.opacity = (0.35 + s * 0.65).toFixed(3);
+        el.style.zIndex = String(Math.round(z));
+      });
+    }
+    function loop(now) {
+      if (!reduce) { rot += drag ? 0 : vel; place(); requestAnimationFrame(loop); }
+    }
+    host.addEventListener('pointerdown', function (e) { drag = true; lastX = e.clientX; host.setPointerCapture(e.pointerId); });
+    host.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      rot += (e.clientX - lastX) * 0.008;
+      lastX = e.clientX;
+      place();
+    });
+    host.addEventListener('pointerup', function () { drag = false; });
+    host.addEventListener('pointercancel', function () { drag = false; });
+    place();
+    if (!reduce) requestAnimationFrame(loop);
+  }
+
   var F = (window.SITE_CONFIG && window.SITE_CONFIG.features) || {};
   function on(k) { return F[k] !== false; }
   function smooth() {
@@ -234,6 +285,7 @@
     if (on('routeMap')) route();
     if (on('classChart')) chart();
     if (on('popCards')) pops();
+    if (on('skillsOrbit')) orbit();
     if (window.applyLang) window.applyLang(document.documentElement.getAttribute('lang') || 'en');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

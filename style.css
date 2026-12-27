@@ -376,7 +376,7 @@ section.deep .tile,section.deep .card{background:rgba(255,255,255,.06);border-co
 .contact h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:400;margin:0 0 16px;letter-spacing:-.015em;position:relative}
 .contact p{color:var(--on-deep-soft);max-width:60ch;margin:0 auto 12px;position:relative}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;position:relative}
-.btn{font-family:var(--sans);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;padding:14px 24px;
+.btn{font-family:var(--sans);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;padding:14px 24px;
   border-radius:999px;border:1px solid rgba(255,255,255,.45);color:var(--on-deep);position:relative;overflow:hidden;
   transition:transform .35s var(--ease),background .3s,color .3s}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent);
@@ -584,22 +584,22 @@ html[lang="ar"] .hero-meta span,html[lang="ur"] .hero-meta span{font-size:.8rem}
 @media (max-width:1100px){.spine{display:none}}
 
 /* 2. staged arrivals */
-.rv{opacity:0}
-[data-anim="rise"]{transform:translateY(38px)}
-[data-anim="left"]{transform:translateX(-52px)}
-[data-anim="right"]{transform:translateX(52px)}
-[data-anim="unfold"]{transform:scaleY(.7);transform-origin:top center}
-[data-anim="zoom"]{transform:scale(.93)}
-html[dir="rtl"] [data-anim="left"]{transform:translateX(52px)}
-html[dir="rtl"] [data-anim="right"]{transform:translateX(-52px)}
+.js .rv{opacity:0}
+.js [data-anim="rise"]{transform:translateY(38px)}
+.js [data-anim="left"]{transform:translateX(-52px)}
+.js [data-anim="right"]{transform:translateX(52px)}
+.js [data-anim="unfold"]{transform:scaleY(.7);transform-origin:top center}
+.js [data-anim="zoom"]{transform:scale(.93)}
+html[dir="rtl"] .js [data-anim="left"]{transform:translateX(52px)}
+html[dir="rtl"] .js [data-anim="right"]{transform:translateX(-52px)}
 .rv.in{opacity:1;transform:none;
   transition:opacity .9s var(--ease-out) var(--d,0s),transform 1s var(--ease-out) var(--d,0s)}
-.pop-item{opacity:0;transform:translateY(20px) scale(.965)}
+.js .pop-item{opacity:0;transform:translateY(20px) scale(.965)}
 .pop-item.in{opacity:1;transform:none;transition:opacity .7s var(--ease-out) var(--gd,0s),transform .8s var(--ease-out) var(--gd,0s)}
-.pop-card{opacity:0;transform:translateY(30px) rotate(-1.4deg) scale(.97)}
+.js .pop-card{opacity:0;transform:translateY(30px) rotate(-1.4deg) scale(.97)}
 .pop-card.in{opacity:1;transform:rotate(0) scale(1);transition:opacity .8s var(--ease-out),transform 1s var(--ease-out)}
 .pop-card.in{box-shadow:0 26px 60px -34px rgba(18,48,111,.55)}
-.fig.pop-card:nth-child(even){transform:translateY(30px) rotate(1.4deg) scale(.97)}
+.js .fig.pop-card:nth-child(even){transform:translateY(30px) rotate(1.4deg) scale(.97)}
 
 /* 3. odometers */
 .odo{display:inline-flex;align-items:baseline;line-height:1}
@@ -704,3 +704,23 @@ body{overflow-x:clip}
   background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:transform .3s ease}
 html.preloading body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){#pre{display:none}}
+
+/* revealed elements are translated off-axis before they land: clip so they never
+   create a horizontal scrollbar on any width */
+main,section,footer,.hero{overflow-x:clip}
+
+/* ================= SKILLS ORBIT ================= */
+.orbit{position:relative;height:280px;margin:44px 0 10px;perspective:900px;perspective-origin:50% 50%;
+  touch-action:pan-y;cursor:grab;user-select:none}
+.orbit:active{cursor:grabbing}
+.orbit-inner{position:absolute;inset:0;transform-style:preserve-3d}
+.orbit-label{position:absolute;left:50%;top:50%;transform-style:preserve-3d;
+  padding:8px 13px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);
+  font-family:var(--sans);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);
+  white-space:nowrap;box-shadow:0 10px 24px -18px rgba(18,48,111,.6);margin:-16px 0 0 -40px;
+  transition:opacity .2s linear,background .3s,color .3s}
+.orbit-label:hover{background:var(--deep);color:var(--on-deep);border-color:var(--deep)}
+html[lang="ml"] .orbit-label,html[lang="ta"] .orbit-label,html[lang="ar"] .orbit-label,html[lang="ur"] .orbit-label{
+  letter-spacing:0!important;text-transform:none!important;font-size:.8rem}
+@media (max-width:640px){.orbit{height:240px}}
+@media (prefers-reduced-motion:reduce){.orbit{cursor:default}}

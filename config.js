@@ -10,6 +10,7 @@ window.SITE_CONFIG = {
     odometers: true,      /* rolling numbers */
     routeMap: true,       /* self-drawing Kerala to Madinah route */
     classChart: true,     /* the 103-bar field */
+    skillsOrbit: true,    /* draggable 3D ring of his subjects */
     popCards: true,       /* cards that pop in */
     videos: true,         /* the five talk embeds */
     pointerGlow: true,
