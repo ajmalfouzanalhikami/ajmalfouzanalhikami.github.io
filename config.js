@@ -1,6 +1,8 @@
 /* One switchboard for every effect. Flip a flag to false and that layer does not load.
    Nothing here needs a build step; it is read before any other script. */
 window.SITE_CONFIG = {
+  /* the one place the public address lives. Change this and everything follows. */
+  siteUrl: 'https://ajmalfouzanalhikami.github.io/',
   features: {
     /* experience layer */
     world3d: true,        /* the persistent WebGL scene behind the page */
@@ -42,6 +44,19 @@ window.SITE_CONFIG = {
     haptics: true,        /* short tap feedback where the phone supports it */
     editPanel: true,      /* ?edit=1 opens the copy-editing panel */
     galleryCylinder: true, /* the ten photographs arranged in a turning ring */
+    projects: true,       /* the carousel of the work, with case-study sheets */
+    ripple: true,         /* ripple distortion on the gallery photographs */
+    bento: true,          /* bento grid holding the subjects orbit and the numbers */
+    reel: true,           /* the talk reel that opens up on scroll */
+    timeOfDay: true,      /* the page tint follows the hour in Madinah */
+    mesh: true,           /* slow animated gradient mesh behind the page */
+    morph: true,          /* the tile star turns as the page scrolls */
+    easter: true,         /* typing his family name sets off confetti */
+    qr: true,             /* scannable card for the site address */
+    feeds: true,          /* latest posts, shipped as static JSON */
+    dissolve: true,       /* particles where one section hands over to the next */
+    progress: true,       /* reading progress bar, CSS scroll-driven with a fallback */
+    numeral3d: true,      /* WebGL extruded hero numerals */
     recruiterMode: true
   },
   /* live widgets read public feeds, no account, cached in the browser */

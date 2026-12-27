@@ -13,7 +13,9 @@
   function lang() { return document.documentElement.getAttribute('lang') || 'en'; }
   function label(node) {
     if (!node) return '';
-    var l = lang(), s = node.querySelector('.' + l);
+    var l = lang();
+    if (node.classList && node.classList.contains(l)) return txt(node);
+    var s = node.querySelector('.' + l);
     if (s) return txt(s);
     s = node.querySelector('.en');
     return s ? txt(s) : txt(node);
@@ -82,7 +84,7 @@
       else if (e.key === 'Escape' && wrap.classList.contains('on')) close();
     });
     var btn = el('button', 'x-cmdbtn', '&#8984;K &nbsp;Menu'); btn.type = 'button';
-    btn.addEventListener('click', open); document.body.appendChild(btn);
+    btn.addEventListener('click', open); document.body.insertBefore(btn, anchor());
     draw();
   }
 
@@ -97,11 +99,9 @@
     stops.forEach(function (s, i) {
       var h = s.querySelector('h1,h2');
       var nm = label(h) || s.id;
-      var a = el('a', null, nm.slice(0, 1) || String(i + 1));
+      var a = el('a', null, String(i + 1));
       a.href = '#' + s.id; a.title = nm; a.setAttribute('aria-label', nm);
-      var ang = (-90 - i * (360 / (stops.length + 1))) * Math.PI / 180;
-      var R = 96;
-      a.style.transform = 'translate(' + (Math.cos(ang) * R) + 'px,' + (Math.sin(ang) * R) + 'px)';
+      a.style.transform = 'translateY(' + (-56 * (i + 1)) + 'px)';
       a.addEventListener('click', function () { rad.classList.remove('open'); hub.setAttribute('aria-expanded', 'false'); });
       rad.appendChild(a);
     });
@@ -109,7 +109,7 @@
       var o = rad.classList.toggle('open');
       hub.setAttribute('aria-expanded', o ? 'true' : 'false');
     });
-    document.body.appendChild(rad);
+    document.body.insertBefore(rad, anchor());
   }
 
   /* ---------- 3. rotating name ring ---------- */
@@ -177,17 +177,18 @@
     var host = document.getElementById('contact'); if (!host) return;
     var cv = el('canvas', 'x-wave'); host.appendChild(cv);
     var ctx = cv.getContext('2d'), W, H, dpr;
-    function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = host.clientWidth; H = 150; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = host.clientWidth; H = 200; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size(); addEventListener('resize', size);
     var t = 0;
     function draw() {
       ctx.clearRect(0, 0, W, H);
-      for (var row = 0; row < 5; row++) {
-        for (var x = 0; x < W; x += 14) {
-          var y = H * .5 + Math.sin((x * .012) + t * .9 + row * .6) * (10 + row * 5) + row * 16 - 20;
-          var al = .12 + row * .05;
-          ctx.fillStyle = 'rgba(18,48,111,' + al.toFixed(3) + ')';
-          ctx.fillRect(x, y, 2.2, 2.2);
+      var cols = ['18,48,111', '29,107,122', '180,86,47'];
+      for (var row = 0; row < 7; row++) {
+        for (var x = 0; x < W; x += 11) {
+          var y = H * .55 + Math.sin((x * .011) + t * .9 + row * .55) * (12 + row * 4) + row * 14 - 40;
+          var al = .10 + row * .03;
+          ctx.fillStyle = 'rgba(' + cols[row % 3] + ',' + al.toFixed(3) + ')';
+          ctx.fillRect(x, y, 2.4, 2.4);
         }
       }
       t += 0.006; requestAnimationFrame(draw);
@@ -245,7 +246,12 @@
     cv.addEventListener('pointermove', function (e) { if (!drag) return; var p = pos(e); drag.x = p.x; drag.y = p.y; });
     cv.addEventListener('pointerup', function () { drag = null; });
     build(); addEventListener('resize', build);
-    if (reduce) { /* one static frame */ step(); cancelAnimationFrame(raf); return; }
+    /* one frame straight away, so the discs are on screen even if the observer is slow */
+    (function once() {
+      var t = 0;
+      (function settle() { step(); cancelAnimationFrame(raf); t++; if (t < 40) requestAnimationFrame(settle); })();
+    })();
+    if (reduce) return;
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !raf) step(); }); });
     io.observe(cv);
   }
@@ -285,7 +291,7 @@
     var muted = true;
     var b = el('button', 'x-snd'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Sound');
     b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wv" d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
-    document.body.appendChild(b);
+    document.body.insertBefore(b, anchor());
     b.addEventListener('click', function () {
       muted = !muted; b.setAttribute('aria-pressed', muted ? 'false' : 'true');
       b.setAttribute('aria-label', muted ? 'Sound off' : 'Sound on');
@@ -370,7 +376,9 @@
     gal.style.display = 'none';
     figs.forEach(function (f, i) {
       var a = (360 / n) * i;
-      f.style.transform = 'translate(-50%,-50%) rotateY(' + a + 'deg) translateZ(' + radius + 'px)';
+      f.classList.remove('rv', 'in', 'pop-card');
+      f.style.setProperty('opacity', '1', 'important');
+      f.style.setProperty('transform', 'translate(-50%,-50%) rotateY(' + a + 'deg) translateZ(' + radius + 'px)', 'important');
       inner.appendChild(f);
     });
     var rot = 0, target = 0, live = false;
@@ -407,7 +415,384 @@
     turn(0.01);
   }
 
+
+  /* ---------- 16. projects carousel with case-study sheets ----------
+     Every word comes from the sections themselves, so the cards follow the
+     language switch instead of carrying a second copy of the copy. */
+  function projects() {
+    var host = document.getElementById('gallery');
+    var ids = ['rushd', 'journal', 'teaching', 'writing', 'talks', 'channels'];
+    var items = ids.map(function (id) {
+      var sec = document.getElementById(id); if (!sec) return null;
+      var h = sec.querySelector('h2'); if (!h) return null;
+      var all = Array.prototype.slice.call(sec.querySelectorAll('p')).filter(function (p) { return txt(p).length > 40; });
+      var l = lang(), mine = all.filter(function (p) { return (p.classList && p.classList.contains(l)) || p.querySelector('.' + l); });
+      if (!mine.length) mine = all.filter(function (p) { return (p.classList && p.classList.contains('en')) || p.querySelector('.en'); });
+      var ps = mine.length ? mine : all;
+      return { id: id, sec: sec, title: label(h) || id, lede: label(ps[0] || h), body: ps.slice(0, 3) };
+    }).filter(Boolean);
+    if (items.length < 3 || !host) return;
+    var wrap = el('div', 'x-proj');
+    wrap.innerHTML = '';
+    var rail = el('div', 'x-rail'); rail.setAttribute('role', 'list');
+    wrap.appendChild(rail);
+    var col = el('div', 'wrap'); col.appendChild(wrap);
+    host.parentNode.insertBefore(col, host);
+    var sheet = el('div', 'x-sheet'); sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true');
+    sheet.innerHTML = '<div class="panel"><button class="close" aria-label="Close">&times;</button><div class="kicker"></div><h3></h3><div class="body"></div><a class="jump" href="#"></a></div>';
+    document.body.appendChild(sheet);
+    var closeBtn = sheet.querySelector('.close');
+    function openSheet(it) {
+      sheet.querySelector('.kicker').textContent = it.title;
+      sheet.querySelector('h3').textContent = it.title;
+      var b = sheet.querySelector('.body'); b.innerHTML = '';
+      (it.body.length ? it.body : []).forEach(function (p) { var n = el('p'); n.textContent = label(p); b.appendChild(n); });
+      var j = sheet.querySelector('.jump'); j.href = '#' + it.id; j.textContent = it.title;
+      j.addEventListener('click', function () { sheet.classList.remove('on'); });
+      sheet.classList.add('on'); closeBtn.focus();
+    }
+    closeBtn.addEventListener('click', function () { sheet.classList.remove('on'); });
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.classList.remove('on'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sheet.classList.remove('on'); });
+    function render() {
+      rail.innerHTML = '';
+      items.forEach(function (it, i) {
+        var card = el('button', 'x-card');
+        card.type = 'button'; card.setAttribute('role', 'listitem');
+        card.innerHTML = '<span class="n">' + String(i + 1).padStart(2, '0') + '</span><h3></h3><p></p><span class="go">&#8594;</span>';
+        card.querySelector('h3').textContent = it.title;
+        card.querySelector('p').textContent = it.lede.length > 130 ? it.lede.slice(0, 128).replace(/\s+\S*$/, '') + '\u2026' : it.lede;
+        card.addEventListener('click', function () { openSheet(it); });
+        rail.appendChild(card);
+      });
+    }
+    render(); setTimeout(render, 700); setTimeout(render, 1600);
+    /* rebuild the cards after a language switch */
+    var orig = window.applyLang;
+    if (typeof orig === 'function' && !orig.__xwrapped) {
+      var wrapped = function (l) { var r = orig.apply(this, arguments); try { render(); setTimeout(render, 500); setTimeout(render, 1200); setTimeout(function(){ try { window.__relabel && window.__relabel(); } catch (e) {} }, 600); try { var u = (l === 'en') ? '/' : '/' + l + '/'; if (location.pathname !== u) history.replaceState(null, '', u); } catch (e) {} } catch (e) {} return r; };
+      wrapped.__xwrapped = true; window.applyLang = wrapped;
+    }
+    /* arrows for anyone who would rather not scroll sideways */
+    var bar = el('div', 'x-railnav');
+    bar.innerHTML = '<button type="button" aria-label="Previous">&#8249;</button><button type="button" aria-label="Next">&#8250;</button>';
+    wrap.appendChild(bar);
+    var bs = bar.querySelectorAll('button');
+    bs[0].addEventListener('click', function () { rail.scrollBy({ left: -340, behavior: 'smooth' }); });
+    bs[1].addEventListener('click', function () { rail.scrollBy({ left: 340, behavior: 'smooth' }); });
+  }
+
+
+  /* ---------- 17. ripple distortion on the gallery photographs ----------
+     An SVG turbulence-displacement filter, animated only while the pointer is
+     on a frame, so nothing runs when nobody is looking. */
+  function ripple() {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
+    svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    svg.innerHTML = '<defs><filter id="xRipple" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/>' +
+      '</filter></defs>';
+    document.body.appendChild(svg);
+    var turb = svg.querySelector('feTurbulence'), disp = svg.querySelector('feDisplacementMap');
+    var imgs = function () { return Array.prototype.slice.call(document.querySelectorAll('.x-cyl figure')); };
+    var raf = 0, target = 0, cur = 0, host = null, t = 0;
+    function tick() {
+      cur += (target - cur) * 0.12;
+      if (host) host.style.filter = cur > 0.4 ? 'url(#xRipple)' : '';
+      disp.setAttribute('scale', String(cur));
+      turb.setAttribute('baseFrequency', (0.008 + Math.sin(t) * 0.003) + ' ' + (0.012 + Math.cos(t * 0.7) * 0.004));
+      t += 0.05;
+      if (Math.abs(target - cur) > 0.3 || cur > 0.3) raf = requestAnimationFrame(tick);
+      else { if (host) host.style.filter = ''; cur = 0; raf = 0; }
+    }
+    function start(img) {
+      if (reduce) return;
+      host = img; target = 26;
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+    function stop() { target = 0; }
+    function bind() {
+      imgs().forEach(function (fig) {
+        if (fig.dataset.rip) return;
+        fig.dataset.rip = '1';
+        var img = fig.querySelector('img');
+        if (!img) return;
+        fig.addEventListener('pointerenter', function () { start(img); });
+        fig.addEventListener('pointerleave', stop);
+        fig.addEventListener('touchstart', function () { start(img); setTimeout(stop, 700); }, { passive: true });
+      });
+    }
+    bind();
+    /* the cylinder builds its frames later, so bind again when it does */
+    var mo = new MutationObserver(function () { bind(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+
+
+  /* ---------- 18. bento grid: the subjects orbit and the numbers, side by side ---------- */
+  function bento() {
+    var orbit = document.querySelector('[data-orbit]');
+    var stats = document.querySelector('.stats');
+    if (!orbit || !stats) return;
+    var host = orbit.parentNode;
+    var grid = el('div', 'x-bento');
+    host.insertBefore(grid, orbit);
+    grid.appendChild(orbit);
+    grid.appendChild(stats);
+    orbit.classList.add('x-bento-orbit');
+  }
+
+
+  /* ---------- 19. the reel: one talk that opens up as the page scrolls ---------- */
+  function reel() {
+    if (reduce || innerWidth < 861) return;
+    var host = document.querySelector('[data-videos]');
+    var talks = document.getElementById('talks');
+    if (!host || !talks) return;
+    var tries = 0;
+    (function wait() {
+      if (!host.firstElementChild) { if (++tries < 200) return requestAnimationFrame(wait); return; }
+      build(host, talks);
+    })();
+  }
+  function build(host, talks) {
+    var src = host.firstElementChild;
+    var band = el('div', 'x-reel');
+    var stick = el('div', 'stick');
+    var frame = el('div', 'fr');
+    var clone = src.cloneNode(true);
+    clone.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
+    var im = clone.querySelector('img');
+    if (im) { im.loading = 'eager'; }
+    frame.appendChild(clone);
+    frame.setAttribute('role', 'button');
+    frame.setAttribute('tabindex', '0');
+    frame.setAttribute('aria-label', 'Play the first talk');
+    var hint = el('div', 'hint', '&#8595;');
+    stick.appendChild(frame); stick.appendChild(hint);
+    band.appendChild(stick);
+    talks.parentNode.insertBefore(band, talks);
+    function open() {
+      var play = host.firstElementChild.querySelector('button, .play, [role="button"]') || host.firstElementChild;
+      try { play.click(); } catch (e) {}
+      talks.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    frame.addEventListener('click', open);
+    frame.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    function onScroll() {
+      var r = band.getBoundingClientRect();
+      var total = r.height - innerHeight;
+      var p = Math.min(1, Math.max(0, -r.top / Math.max(1, total)));
+      var scale = 0.62 + p * 0.5;
+      var radius = 18 - p * 18;
+      frame.style.transform = 'scale(' + scale.toFixed(3) + ')';
+      frame.style.borderRadius = Math.max(0, radius).toFixed(1) + 'px';
+      hint.style.opacity = String(0.85 * (1 - p));
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    onScroll();
+  }
+
+
+  /* ---------- 20. time of day, availability, mesh, morph, easter egg ---------- */
+  function timeOfDay() {
+    var host = document.querySelector('[data-localtime]');
+    var now = new Date();
+    var h = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Asia/Riyadh' }).format(now));
+    var cls = h < 6 ? 'tod-night' : h < 9 ? 'tod-dawn' : h < 16 ? 'tod-day' : h < 19 ? 'tod-dusk' : 'tod-night';
+    document.documentElement.classList.add(cls);
+    if (!host) return;
+    var LABEL = { en: 'Available', ml: 'ലഭ്യം', ar: 'متاح', ur: 'دستیاب', ta: 'கிடைக்கிறது', fr: 'Disponible', es: 'Disponible' };
+    var lang = document.documentElement.getAttribute('lang') || 'en';
+    var badge = host.querySelector('.x-tod');
+    if (!badge) { badge = el('span', 'x-tod', '<i></i><span class="x-tod-t"></span>'); host.appendChild(badge); }
+    badge.querySelector('.x-tod-t').textContent = LABEL[lang] || LABEL.en;
+    badge.title = LABEL[lang] || LABEL.en;
+    badge.setAttribute('data-x-tod', '1');
+  }
+  function mesh() {
+    if (reduce) return;
+    if (document.querySelector('.x-mesh')) return;
+    var m = el('div', 'x-mesh'); m.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(m);
+  }
+  function morph() {
+    var badge = document.querySelector('.star-badge svg');
+    if (!badge) return;
+    var rects = badge.querySelectorAll('rect');
+    if (!rects.length) return;
+    function onScroll() {
+      var p = Math.min(1, Math.max(0, window.scrollY / Math.max(1, innerHeight)));
+      var a = 45 + p * 45, s = 1 + p * 0.12;
+      if (rects[1]) rects[1].setAttribute('transform', 'rotate(' + a.toFixed(1) + ' 32 32) scale(' + s.toFixed(3) + ') translate(' + ((1 - s) * 32 / s).toFixed(2) + ' ' + ((1 - s) * 32 / s).toFixed(2) + ')');
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  function easter() {
+    var seq = 'hikami', buf = '';
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      buf = (buf + (e.key || '')).slice(-seq.length);
+      if (buf.toLowerCase() !== seq) return;
+      buf = '';
+      confetti();
+      var note = document.getElementById('x-egg');
+      if (!note) {
+        note = el('div', 'x-egg');
+        note.id = 'x-egg';
+        note.innerHTML = '<span class="x-egg-star">&#10022;</span>';
+        note.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);z-index:9400;background:#12306f;color:#faf3e3;padding:22px 30px;border-radius:16px;box-shadow:0 30px 70px rgba(9,24,58,.4);font-size:15px;letter-spacing:.04em;text-align:center;opacity:0;transition:opacity .4s ease,transform .4s ease';
+        document.body.appendChild(note);
+        requestAnimationFrame(function () { note.style.opacity = '1'; note.style.transform = 'translate(-50%,-50%) scale(1)'; });
+        setTimeout(function () { note.style.opacity = '0'; setTimeout(function () { note.remove(); }, 500); }, 3200);
+      }
+    });
+  }
+
+
+  /* ---------- 21. the card you can scan ---------- */
+  function qrCard() {
+    var host = document.querySelector('#contact .wrap') || document.getElementById('contact');
+    if (!host || document.querySelector('.x-qr')) return;
+    var url = (window.SITE_CONFIG && window.SITE_CONFIG.siteUrl) || 'https://ajmalfouzanalhikami.github.io/';
+    var card = el('div', 'x-qr');
+    card.innerHTML = '<img src="assets/qr.svg" alt="QR code for this site" width="96" height="96">' +
+      '<a class="u" href="' + url + '"><b>ajmalfouzanalhikami.github.io</b></a>';
+    host.appendChild(card);
+  }
+
+
+  /* ---------- 22. latest posts, fetched at build time and shipped as JSON ---------- */
+  function feeds() {
+    var host = document.querySelector('#writing .wrap') || document.getElementById('writing');
+    if (!host || document.querySelector('.x-feed')) return;
+    fetch('assets/feeds.json').then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.posts || !d.posts.length) return;
+      var ul = el('ul', 'x-feed');
+      d.posts.forEach(function (p) {
+        var li = el('li');
+        var a = el('a');
+        a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+        var t = el('span'); t.textContent = p.title;
+        var tm = el('time'); tm.dateTime = p.published; tm.textContent = p.published;
+        a.appendChild(t); a.appendChild(tm); li.appendChild(a); ul.appendChild(li);
+      });
+      host.appendChild(ul);
+    }).catch(function () { /* no feed, no list */ });
+  }
+
+
+  /* ---------- 23. a dissolve of particles where one section hands over to the next ---------- */
+  function dissolve() {
+    if (reduce) return;
+    var cv = el('canvas', 'x-diss');
+    cv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cv);
+    var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, ps = [], raf = 0;
+    function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener('resize', size);
+    function burst(y) {
+      var n = innerWidth < 700 ? 40 : 90;
+      for (var i = 0; i < n; i++) {
+        ps.push({ x: Math.random() * W, y: y + (Math.random() - 0.5) * 60, vx: (Math.random() - 0.5) * 1.6, vy: (Math.random() - 0.5) * 1.1, r: 1 + Math.random() * 2.2, a: 0.55 + Math.random() * 0.4, c: PAL[(Math.random() * PAL.length) | 0] });
+      }
+      if (!raf) raf = requestAnimationFrame(loop);
+    }
+    function loop() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = ps.length - 1; i >= 0; i--) {
+        var p = ps[i];
+        p.x += p.vx; p.y += p.vy; p.a -= 0.006;
+        if (p.a <= 0) { ps.splice(i, 1); continue; }
+        ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (ps.length) raf = requestAnimationFrame(loop); else { raf = 0; ctx.clearRect(0, 0, W, H); }
+    }
+    var seen = new WeakMap();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var now = e.isIntersecting;
+        if (seen.get(e.target) === true && now === false) {
+          var r = e.target.getBoundingClientRect();
+          burst(Math.min(H - 40, Math.max(40, r.top)));
+        }
+        seen.set(e.target, now);
+      });
+    }, { threshold: 0.02 });
+    Array.prototype.forEach.call(document.querySelectorAll('main section[id], section[id]'), function (s) { io.observe(s); });
+  }
+
+
+  /* ---------- 24. the control labels I added, in all seven languages ---------- */
+  var LBL = {
+    en: { menu: 'Menu', turn: 'Turn the ring', prev: 'Previous', next: 'Next', close: 'Close', untreated: 'Untreated', treated: 'Gallery treatment', qr: 'QR code for this site', play: 'Play the first talk', subj: 'Subjects' },
+    ml: { menu: 'മെനു', turn: 'വളയം തിരിക്കുക', prev: 'മുമ്പത്തേത്', next: 'അടുത്തത്', close: 'അടയ്ക്കുക', untreated: 'യഥാർത്ഥ ചിത്രം', treated: 'ഗാലറി രൂപം', qr: 'ഈ സൈറ്റിന്റെ QR കോഡ്', play: 'ആദ്യ പ്രഭാഷണം കാണുക', subj: 'വിഷയങ്ങൾ' },
+    ar: { menu: 'القائمة', turn: 'أدر الحلقة', prev: 'السابق', next: 'التالي', close: 'إغلاق', untreated: 'الصورة الأصلية', treated: 'معالجة المعرض', qr: 'رمز QR لهذا الموقع', play: 'شاهد أول محاضرة', subj: 'المواد' },
+    ur: { menu: 'مینو', turn: 'حلقہ گھمائیں', prev: 'پچھلا', next: 'اگلا', close: 'بند کریں', untreated: 'اصل تصویر', treated: 'گیلری شکل', qr: 'اس سائٹ کا QR کوڈ', play: 'پہلا لیکچر دیکھیں', subj: 'موضوعات' },
+    ta: { menu: 'பட்டி', turn: 'வளையத்தை சுழற்று', prev: 'முந்தைய', next: 'அடுத்த', close: 'மூடு', untreated: 'அசல் படம்', treated: 'காட்சி வடிவம்', qr: 'இந்த தளத்தின் QR குறியீடு', play: 'முதல் உரையைப் பார்', subj: 'பாடங்கள்' },
+    fr: { menu: 'Menu', turn: 'Tourner l\u2019anneau', prev: 'Précédent', next: 'Suivant', close: 'Fermer', untreated: 'Photo d\u2019origine', treated: 'Traitement galerie', qr: 'Code QR de ce site', play: 'Voir la première intervention', subj: 'Sujets' },
+    es: { menu: 'Menú', turn: 'Girar el anillo', prev: 'Anterior', next: 'Siguiente', close: 'Cerrar', untreated: 'Foto original', treated: 'Tratamiento de galería', qr: 'Código QR de este sitio', play: 'Ver la primera charla', subj: 'Materias' }
+  };
+  function labelFor(k) {
+    var l = document.documentElement.getAttribute('lang') || 'en';
+    return (LBL[l] && LBL[l][k]) || LBL.en[k];
+  }
+  function relabel() {
+    var q = function (s) { return document.querySelector(s); };
+    var cmd = q('.x-cmdbtn'); if (cmd) cmd.innerHTML = '&#8984;K &nbsp;' + labelFor('menu');
+    var turn = q('.x-cylbtn'); if (turn) turn.innerHTML = labelFor('turn') + ' &#8594;';
+    var nav = document.querySelectorAll('.x-railnav button');
+    if (nav[0]) nav[0].setAttribute('aria-label', labelFor('prev'));
+    if (nav[1]) nav[1].setAttribute('aria-label', labelFor('next'));
+    var cl = q('.x-sheet .close'); if (cl) cl.setAttribute('aria-label', labelFor('close'));
+    var tags = document.querySelectorAll('.x-ba .tag');
+    if (tags[0]) tags[0].textContent = labelFor('untreated');
+    if (tags[1]) tags[1].textContent = labelFor('treated');
+    var qr = q('.x-qr img'); if (qr) qr.alt = labelFor('qr');
+    var reel = q('.x-reel .fr'); if (reel) reel.setAttribute('aria-label', labelFor('play'));
+    var orb = q('.x-bento .orbit'); if (orb) orb.setAttribute('aria-label', labelFor('subj'));
+    var tod = q('.x-tod'); if (tod) { var t = tod.querySelector('.x-tod-t'); if (t) { var l = document.documentElement.getAttribute('lang') || 'en'; var A = { en: 'Available', ml: 'ലഭ്യം', ar: 'متاح', ur: 'دستیاب', ta: 'கிடைக்கிறது', fr: 'Disponible', es: 'Disponible' }; t.textContent = A[l] || A.en; } }
+  }
+
+  window.__relabel = relabel;
+
+  /* ---------- 25. reading progress ---------- */
+  function progress() {
+    var bar = el('div', 'x-progress');
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    var supported = CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
+    if (supported) return;
+    function onScroll() {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      var p = h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    onScroll();
+  }
+
+  function anchor() {
+    /* after the skip link, so the skip link stays the first thing a keyboard meets */
+    var sk = document.querySelector('.skip, a[href^="#main"], a[href^="#content"]');
+    return sk && sk.parentNode === document.body ? sk.nextSibling : document.body.firstChild;
+  }
   function boot() {
+    /* the persistent controls sit first in the tab order, not after the whole page */
+    setTimeout(function () {
+      ['pause-motion', 'install-app'].forEach(function (c) {
+        var n = document.querySelector('.' + c);
+        if (n && n.parentNode === document.body) document.body.insertBefore(n, anchor());
+      });
+    }, 300);
     var steps = [
       [on('commandMenu'), commandMenu],
       [on('radialMenu'), radialMenu],
@@ -416,13 +801,26 @@
       [on('extrude'), extrude],
       [on('glass'), glass],
       [on('cursorTrail'), trail],
-      [on('particleWave'), wave],
       [on('stickers'), stickers],
+      [on('particleWave'), wave],
       [on('beforeAfter'), beforeAfter],
       [on('sound'), sound],
       [on('haptics'), haptics],
       [on('editPanel'), editPanel],
-      [on('galleryCylinder'), cylinder]
+      [on('galleryCylinder'), cylinder],
+      [on('projects'), projects],
+      [on('ripple'), ripple],
+      [on('bento'), bento],
+      [on('reel'), reel],
+      [on('timeOfDay'), timeOfDay],
+      [on('mesh'), mesh],
+      [on('morph'), morph],
+      [on('easter'), easter],
+      [on('qr'), qrCard],
+      [on('feeds'), feeds],
+      [on('dissolve'), dissolve],
+      [true, relabel],
+      [on('progress'), progress]
     ];
     steps.forEach(function (s) { if (!s[0]) return; try { s[1](); } catch (e) { /* a missing slot never breaks the page */ } });
   }

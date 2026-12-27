@@ -19,13 +19,13 @@
 @media (min-width:861px){.x-cmdbtn{display:inline-flex}}
 
 /* radial mobile menu */
-.x-rad{position:fixed;left:16px;bottom:16px;z-index:80}
+.x-rad{position:fixed;left:12px;bottom:104px;z-index:95}
 .x-rad .hub{width:52px;height:52px;border-radius:50%;border:1px solid rgba(18,48,111,.22);background:#12306f;color:#faf3e3;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(9,24,58,.28);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .x-rad.open .hub{transform:rotate(135deg)}
 .x-rad .hub span{display:block;width:18px;height:2px;background:currentColor;position:relative}
 .x-rad .hub span::before,.x-rad .hub span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor}
 .x-rad .hub span::before{top:-6px}.x-rad .hub span::after{top:6px}
-.x-rad a{position:absolute;left:0;bottom:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#faf3e3;border:1px solid rgba(18,48,111,.2);color:#12306f;font-size:11px;letter-spacing:.02em;text-decoration:none;opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.x-rad a{position:absolute;left:3px;bottom:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#12306f;border:1px solid rgba(250,243,227,.5);color:#faf3e3;font-size:13px;font-weight:600;text-decoration:none;opacity:0;pointer-events:none;box-shadow:0 8px 20px rgba(9,24,58,.3);transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .x-rad.open a{opacity:1;pointer-events:auto}
 @media (min-width:861px){.x-rad{display:none}}
 
@@ -40,7 +40,7 @@
 
 /* cursor trail + wave + confetti canvases */
 .x-trail{position:fixed;inset:0;pointer-events:none;z-index:55}
-.x-wave{position:absolute;left:0;right:0;bottom:0;height:150px;width:100%;pointer-events:none;opacity:.5}
+.x-wave{position:absolute;left:0;right:0;bottom:0;height:200px;width:100%;pointer-events:none;opacity:.85;z-index:0}
 #contact{position:relative}
 .x-conf{position:fixed;inset:0;pointer-events:none;z-index:9500}
 
@@ -58,7 +58,7 @@
 .x-ba .tag.l{left:10px}.x-ba .tag.r{right:10px}
 
 /* sound toggle */
-.x-snd{position:fixed;right:18px;bottom:64px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(18,48,111,.22);background:rgba(255,252,244,.92);color:#12306f;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(9,24,58,.14)}
+.x-snd{position:fixed;right:18px;bottom:122px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(18,48,111,.22);background:rgba(255,252,244,.92);color:#12306f;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(9,24,58,.14)}
 .x-snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .x-snd[aria-pressed="true"]{background:#12306f;color:#faf3e3}
 
@@ -77,3 +77,114 @@ html.x-edit [data-k],html.x-edit h1,html.x-edit h2,html.x-edit p,html.x-edit fig
 .x-cylbtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:8px 14px;border-radius:999px;border:1px solid rgba(18,48,111,.22);background:rgba(255,252,244,.9);color:#12306f;font:inherit;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .x-cylbtn:hover{background:#12306f;color:#faf3e3}
 @media (max-width:860px){.x-cyl{height:380px}.x-cyl figure{width:170px}.x-cyl figure img{height:220px}}
+
+/* ---- one dock rule for every floating control ----
+   right column, persistent: Sound, Pause motion, Simple view
+   left column, transient: Install app, Back to top
+   centre bottom: the command-menu pill
+   left edge on phones: the radial menu, opening upward                      */
+.simple-toggle{inset-inline-end:16px!important;inset-inline-start:auto!important;bottom:16px!important}
+.pause-motion{inset-inline-end:16px!important;inset-inline-start:auto!important;bottom:66px!important}
+.pause-motion.simple-toggle{inset-inline-end:16px!important;bottom:16px!important}
+.x-snd{inset-inline-end:16px!important;inset-inline-start:auto!important;bottom:116px!important}
+.install-app{inset-inline-start:16px!important;inset-inline-end:auto!important;bottom:66px!important}
+#totop{inset-inline-start:16px!important;inset-inline-end:auto!important;bottom:16px!important}
+.x-cmdbtn{inset-inline-start:50%!important;inset-inline-end:auto!important;transform:translateX(-50%)!important;bottom:16px!important;direction:ltr!important;unicode-bidi:isolate!important}
+@media (max-width:860px){
+  #totop{inset-inline-start:auto!important;inset-inline-end:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:16px!important}
+  #totop.show{transform:translateX(-50%)!important}
+  .install-app{inset-inline-start:auto!important;inset-inline-end:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:84px!important}
+  .x-rad{inset-inline-start:12px!important;inset-inline-end:auto!important;left:auto!important;right:auto!important;bottom:16px!important}
+  .x-cmdbtn{display:none!important}
+}
+
+/* projects carousel + case-study panel */
+.x-proj{margin-top:10px}
+.x-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.x-rail::-webkit-scrollbar{height:6px}
+.x-rail::-webkit-scrollbar-thumb{background:rgba(18,48,111,.3);border-radius:99px}
+.x-card{flex:0 0 clamp(240px,30vw,320px);scroll-snap-align:start;text-align:start;border:1px solid rgba(18,48,111,.16);border-radius:14px;background:#fffcf4;padding:20px 20px 18px;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:10px;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.x-card:hover,.x-card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px rgba(9,24,58,.14);border-color:rgba(18,48,111,.34);outline:none}
+.x-card .n{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b4562f}
+.x-card h3{margin:0;font-size:20px;line-height:1.25;color:#12306f}
+.x-card p{margin:0;font-size:14px;line-height:1.5;color:#4a5570;overflow:hidden;max-height:4.6em;min-width:0;word-break:break-word}
+.x-card .go{margin-top:auto;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#1d6b7a}
+html[dir="rtl"] .x-card{text-align:right}
+.x-sheet{position:fixed;inset:0;z-index:9100;display:none;background:rgba(12,20,38,.5);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.x-sheet.on{display:block}
+.x-sheet .panel{position:absolute;inset:auto 0 0 0;max-height:82vh;overflow:auto;background:#fffcf4;border-radius:18px 18px 0 0;padding:30px clamp(18px,5vw,64px) 34px;box-shadow:0 -20px 60px rgba(9,24,58,.3)}
+@media (min-width:861px){.x-sheet .panel{inset:8vh auto auto 50%;transform:translateX(-50%);width:min(760px,92vw);border-radius:18px;max-height:84vh}}
+.x-sheet h3{margin:0 0 6px;color:#12306f;font-size:26px}
+.x-sheet .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b4562f;margin-bottom:12px}
+.x-sheet p{color:#3c4660;line-height:1.65;font-size:16px;margin:0 0 12px}
+.x-sheet .close{position:absolute;top:14px;inset-inline-end:16px;border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:#12306f}
+.x-sheet .jump{display:inline-flex;margin-top:8px;padding:9px 16px;border-radius:999px;background:#12306f;color:#faf3e3;text-decoration:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.x-railnav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.x-railnav button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(18,48,111,.22);background:rgba(255,252,244,.9);color:#12306f;font-size:18px;cursor:pointer}
+.x-railnav button:hover{background:#12306f;color:#faf3e3}
+
+/* bento grid for skills and stats */
+.x-bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.x-bento .orbit{grid-column:span 3;grid-row:span 2;min-height:320px;margin:0}
+.x-bento .stats{display:grid;grid-template-columns:1fr;gap:14px;margin:0}
+.x-bento .stat{background:#fffcf4;border:1px solid rgba(18,48,111,.16);border-radius:14px;padding:16px 18px}
+.x-bento .stat b{font-size:34px;line-height:1}
+.x-bento .stat small{font-size:11.5px;line-height:1.35;letter-spacing:.04em;color:#4a5570}
+@media (max-width:860px){.x-bento{grid-template-columns:1fr 1fr}.x-bento .orbit{grid-column:span 2;grid-row:auto;min-height:300px}.x-bento .stats{grid-column:span 2;grid-template-columns:1fr 1fr}}
+
+/* the reel band: one talk that opens up as the page scrolls through it */
+.x-reel{position:relative;height:190vh;margin:0}
+.x-reel .stick{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+.x-reel .fr{width:min(1100px,86vw);aspect-ratio:16/9;border-radius:18px;overflow:hidden;transform-origin:50% 50%;will-change:transform,border-radius;box-shadow:0 30px 70px rgba(9,24,58,.35);background:#0b1730;cursor:pointer}
+.x-reel .fr > *{width:100%;height:100%;margin:0;border:0}
+.x-reel .fr img{object-fit:cover;display:block}
+.x-reel .hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#f7e3bb;opacity:.85}
+@media (max-width:860px){.x-reel{display:none}}
+
+/* time of day tint */
+html.tod-dawn body{background-color:#f7ece0}
+html.tod-day body{background-color:#faf3e3}
+html.tod-dusk body{background-color:#f4e6d6}
+html.tod-night body{background-color:#efe6d8}
+html.tod-night .contact{background-color:#0e2a52}
+.x-tod{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:inherit;opacity:.8;margin-inline-start:12px}
+.x-tod i{width:7px;height:7px;border-radius:50%;background:#1d6b7a;box-shadow:0 0 0 3px rgba(29,107,122,.18)}
+html.tod-night .x-tod i{background:#f7e3bb;box-shadow:0 0 0 3px rgba(247,227,187,.2)}
+
+/* animated gradient mesh */
+.x-mesh{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background:
+ radial-gradient(60% 50% at 18% 12%, rgba(29,107,122,.20), transparent 60%),
+ radial-gradient(50% 45% at 82% 8%, rgba(180,86,47,.16), transparent 62%),
+ radial-gradient(70% 60% at 50% 92%, rgba(18,48,111,.16), transparent 60%);
+ background-size:180% 180%,160% 160%,200% 200%;animation:x-mesh 26s ease-in-out infinite alternate}
+@keyframes x-mesh{from{background-position:0% 0%,100% 0%,50% 100%}to{background-position:60% 40%,20% 60%,10% 0%}}
+@media (prefers-reduced-motion:reduce){.x-mesh{animation:none}}
+
+/* image distortion on every photograph, not only the ring */
+.fig img{transition:filter .25s ease}
+
+/* qr card */
+.x-qr{display:inline-flex;align-items:center;gap:16px;margin-top:26px;padding:14px 18px;border-radius:14px;background:#fffcf4;border:1px solid rgba(18,48,111,.18)}
+.x-qr img{width:96px;height:96px;display:block;image-rendering:pixelated}
+.x-qr .u{font-size:12.5px;letter-spacing:.04em;color:#12306f;text-decoration:none;word-break:break-all;max-width:230px}
+.x-qr .u b{display:block;font-weight:600}
+
+/* latest posts */
+.x-feed{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:2px;max-width:72ch}
+.x-feed li a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 2px;border-bottom:1px solid rgba(18,48,111,.12);color:#12306f;text-decoration:none;font-size:15.5px;line-height:1.4}
+.x-feed li a:hover{color:#b4562f}
+.x-feed time{font-size:11.5px;letter-spacing:.08em;color:#7b869c;white-space:nowrap}
+.x-diss{position:fixed;inset:0;pointer-events:none;z-index:52}
+
+/* cross-document view transitions where the browser supports them */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation-duration:.25s}
+::view-transition-new(root){animation-duration:.35s}
+
+/* reading progress: CSS scroll-driven where supported, JS elsewhere */
+.x-progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:120;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#12306f,#1d6b7a,#b4562f);pointer-events:none}
+@supports (animation-timeline: scroll()){
+  .x-progress{animation:x-grow linear both;animation-timeline:scroll(root block)}
+}
+@keyframes x-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+html[dir="rtl"] .x-progress{transform-origin:100% 50%}

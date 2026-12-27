@@ -34,7 +34,7 @@
 <meta name="twitter:image" content="https://ajmalfouzanalhikami.github.io/assets/og.png">
 <meta name="theme-color" content="#12306f">
 <link rel="preload" as="image" href="assets/img/hero.jpg" fetchpriority="high">
-<script src="config.js"></script>
+<script src="config.js?v=7"></script>
 <script src="facts.js"></script>
 <script src="i18n.js"></script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -43,9 +43,11 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Inter:wght@300..600&family=Noto+Serif+Malayalam:wght@300..600&family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="extras.css">
+<link rel="stylesheet" href="extras.css?v=13">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -159,7 +161,7 @@
       <div class="hero-art">
         <span class="star-badge" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="16" y="16" width="32" height="32"/><rect x="16" y="16" width="32" height="32" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="5"/></svg></span>
         <div class="arch-frame">
-          <img src="assets/img/hero.jpg" width="1100" height="1375" alt="Ajmal Fouzan Alhikami smiling in a red and white shemagh, outdoors in Madinah" fetchpriority="high" decoding="async">
+          <img src="assets/img/hero.webp" width="1100" height="1375" alt="Ajmal Fouzan Alhikami smiling in a red and white shemagh, outdoors in Madinah" fetchpriority="high" decoding="async">
           <span class="arch-cap"><span class="en" data-k="x-20">Madinah</span><span class="ml">മദീന</span></span>
         </div>
       </div>
@@ -184,7 +186,7 @@
       <div class="rv" style="--d:.12s">
         <figure class="portrait rv" style="--d:.12s">
           <div class="frame">
-            <img src="assets/img/about.jpg" width="950" height="1187" loading="lazy" decoding="async" alt="Ajmal Fouzan Alhikami seated in a white thobe against a patterned wall">
+            <img src="assets/img/about.webp" width="950" height="1187" loading="lazy" decoding="async" alt="Ajmal Fouzan Alhikami seated in a white thobe against a patterned wall">
           </div>
           <figcaption><span class="en" data-k="about-2">Thiruvananthapuram &middot; Madinah</span><span class="ml">തിരുവനന്തപുരം &middot; മദീന</span></figcaption>
         </figure>
@@ -493,11 +495,11 @@
     <p class="prose rv" style="margin-bottom:30px"><span class="en" data-k="gallery-2">Ten frames from Madinah, from the classroom and from the stage. Open any one to see it larger.</span><span class="ml">മദീനയിൽ നിന്നും ക്ലാസ് മുറിയിൽ നിന്നും വേദിയിൽ നിന്നുമുള്ള പത്ത് ചിത്രങ്ങൾ. വലുതായി കാണാൻ ഏതെങ്കിലും ഒന്ന് തുറക്കുക.</span></p>
     <div class="gallery">
       <figure>
-        <img src="assets/img/hero.jpg" width="1100" height="1375" loading="lazy" decoding="async" alt="Ajmal Fouzan Alhikami smiling in a red and white shemagh, outdoors in Madinah">
+        <img src="assets/img/hero.webp" width="1100" height="1375" loading="lazy" decoding="async" alt="Ajmal Fouzan Alhikami smiling in a red and white shemagh, outdoors in Madinah">
         <figcaption><span class="en" data-k="gallery-3">Madinah</span><span class="ml">മദീന</span></figcaption>
       </figure>
       <figure>
-        <img src="assets/img/about.jpg" width="950" height="1187" loading="lazy" decoding="async" alt="Ajmal Fouzan Alhikami seated in a white thobe against a patterned wall">
+        <img src="assets/img/about.webp" width="950" height="1187" loading="lazy" decoding="async" alt="Ajmal Fouzan Alhikami seated in a white thobe against a patterned wall">
         <figcaption><span class="en" data-k="gallery-4">At home in the thobe</span><span class="ml">വെള്ള തൗബിൽ</span></figcaption>
       </figure>
       <figure>
@@ -613,8 +615,13 @@
 <script src="vendor/lenis.min.js" defer></script>
 <script src="videos.js" defer></script>
 <script src="motion.js" defer></script>
-<script type="module" src="scene3d.js"></script>
-<script src="extras.js" defer></script>
+<script src="extras.js?v=24" defer></script>
 <script src="app.js" defer></script>
+
+<script>
+(function(){function add(src){var t=document.createElement("script");t.type="module";t.src=src;document.body.appendChild(t);}
+function go(){add("scene3d.js");setTimeout(function(){add("numerals3d.js?v=23");},350);}
+if(document.readyState==="complete"){go();}else{addEventListener("load",go);}})();
+</script>
 </body>
 </html>
