@@ -1,9 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ajmalfouzanalhikami.github.io/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ajmalfouzanalhikami.github.io/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ml" href="https://ajmalfouzanalhikami.github.io/?lang=ml"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ajmalfouzanalhikami.github.io/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://ajmalfouzanalhikami.github.io/?lang=ur"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://ajmalfouzanalhikami.github.io/?lang=ta"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ajmalfouzanalhikami.github.io/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ajmalfouzanalhikami.github.io/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ajmalfouzanalhikami.github.io/"/>
+  </url>
+  <url>
+    <loc>https://ajmalfouzanalhikami.github.io/?lang=ml</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ajmalfouzanalhikami.github.io/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ml" href="https://ajmalfouzanalhikami.github.io/?lang=ml"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ajmalfouzanalhikami.github.io/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://ajmalfouzanalhikami.github.io/?lang=ur"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://ajmalfouzanalhikami.github.io/?lang=ta"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ajmalfouzanalhikami.github.io/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ajmalfouzanalhikami.github.io/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ajmalfouzanalhikami.github.io/"/>
+  </url>
+  <url>
+    <loc>https://ajmalfouzanalhikami.github.io/?lang=ar</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ajmalfouzanalhikami.github.io/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ml" href="https://ajmalfouzanalhikami.github.io/?lang=ml"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ajmalfouzanalhikami.github.io/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://ajmalfouzanalhikami.github.io/?lang=ur"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://ajmalfouzanalhikami.github.io/?lang=ta"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ajmalfouzanalhikami.github.io/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ajmalfouzanalhikami.github.io/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ajmalfouzanalhikami.github.io/"/>
+  </url>
+  <url>
+    <loc>https://ajmalfouzanalhikami.github.io/?lang=ur</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ajmalfouzanalhikami.github.io/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ml" href="https://ajmalfouzanalhikami.github.io/?lang=ml"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ajmalfouzanalhikami.github.io/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://ajmalfouzanalhikami.github.io/?lang=ur"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://ajmalfouzanalhikami.github.io/?lang=ta"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ajmalfouzanalhikami.github.io/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ajmalfouzanalhikami.github.io/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ajmalfouzanalhikami.github.io/"/>
+  </url>
+  <url>
+    <loc>https://ajmalfouzanalhikami.github.io/?lang=ta</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ajmalfouzanalhikami.github.io/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ml" href="https://ajmalfouzanalhikami.github.io/?lang=ml"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ajmalfouzanalhikami.github.io/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://ajmalfouzanalhikami.github.io/?lang=ur"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://ajmalfouzanalhikami.github.io/?lang=ta"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ajmalfouzanalhikami.github.io/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ajmalfouzanalhikami.github.io/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ajmalfouzanalhikami.github.io/"/>
+  </url>
+  <url>
+    <loc>https://ajmalfouzanalhikami.github.io/?lang=fr</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ajmalfouzanalhikami.github.io/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ml" href="https://ajmalfouzanalhikami.github.io/?lang=ml"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ajmalfouzanalhikami.github.io/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://ajmalfouzanalhikami.github.io/?lang=ur"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://ajmalfouzanalhikami.github.io/?lang=ta"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ajmalfouzanalhikami.github.io/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ajmalfouzanalhikami.github.io/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ajmalfouzanalhikami.github.io/"/>
+  </url>
+  <url>
+    <loc>https://ajmalfouzanalhikami.github.io/?lang=es</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ajmalfouzanalhikami.github.io/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ml" href="https://ajmalfouzanalhikami.github.io/?lang=ml"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ajmalfouzanalhikami.github.io/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://ajmalfouzanalhikami.github.io/?lang=ur"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://ajmalfouzanalhikami.github.io/?lang=ta"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ajmalfouzanalhikami.github.io/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ajmalfouzanalhikami.github.io/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ajmalfouzanalhikami.github.io/"/>
   </url>
 </urlset>

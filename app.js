@@ -19,7 +19,9 @@
     if (sel && sel.value !== l) sel.value = l;
     try { localStorage.setItem('lang', l); } catch (e) {}
   }
-  setLang(saved || 'en');
+  var qs = null;
+  try { qs = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  setLang(qs || saved || 'en');
   var sel = $('#lang');
   if (sel) sel.addEventListener('change', function () { setLang(sel.value); });
 
@@ -183,20 +185,4 @@
     });
   }
 
-  /* ---------- welcome pop-up ---------- */
-  var wel = $('#welcome');
-  if (wel) {
-    var seen = false;
-    try { seen = sessionStorage.getItem('welcomed') === '1'; } catch (e) {}
-    if (!seen) {
-      setTimeout(function () { wel.classList.add('show'); }, 3200);
-      var hide = function () {
-        wel.classList.remove('show');
-        try { sessionStorage.setItem('welcomed', '1'); } catch (e) {}
-      };
-      $('.x2', wel).addEventListener('click', hide);
-      var go = $('.go2', wel);
-      if (go) go.addEventListener('click', hide);
-    }
-  }
 })();

@@ -472,11 +472,12 @@ footer{background:var(--deep-2);color:var(--on-deep-soft);padding:26px 0;font-fa
 .lang-sw{display:flex;align-items:center;gap:6px;border:1px solid var(--line-2);border-radius:999px;
   padding:0 6px 0 8px;background:var(--surface);position:relative}
 .lang-sw .globe{width:14px;height:14px;stroke:var(--accent-2);fill:none;stroke-width:1.5;flex:0 0 auto}
+.lang-sw select,.lang-sw option{font-family:"Inter","Noto Serif Malayalam","Noto Sans Malayalam","Noto Nastaliq Urdu","Noto Sans Tamil",system-ui,sans-serif}
 .lang-sw select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font-family:var(--sans);
   font-size:.64rem;letter-spacing:.06em;color:var(--ink);padding:8px 18px 8px 2px;cursor:pointer;
   background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);
   background-position:calc(100% - 8px) 50%,calc(100% - 4px) 50%;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
-.lang-sw select option{color:#111;background:#fff}
+.lang-sw select option{color:#111;background:#fff;font-size:.85rem;line-height:1.6;padding:6px}
 
 /* ---------- scripts ---------- */
 html[lang="ar"] body{font-family:"Amiri","Noto Naskh Arabic",serif;line-height:1.9;font-size:20px}
@@ -511,3 +512,10 @@ html[dir="rtl"] .hero .ar-name{text-align:right}
 html[dir="rtl"] .stat b,html[dir="rtl"] .stat small{direction:rtl}
 html[dir="rtl"] #totop{right:auto;left:22px}
 html[dir="rtl"] .lang-sw{padding:0 8px 0 6px}
+
+/* language control: every label must render in its own script, in all seven states */
+.lang-sw select,.lang-sw option{
+  font-family:"Inter","Noto Serif Malayalam","Noto Sans Malayalam","Noto Nastaliq Urdu","Noto Naskh Arabic",
+    "Noto Sans Tamil","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  font-size:.72rem!important;letter-spacing:0!important;line-height:1.7!important}
+html[lang="ur"] .lang-sw select,html[lang="ar"] .lang-sw select{font-size:.8rem!important}
