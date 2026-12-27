@@ -1,0 +1,14 @@
+{
+  "name": "Ajmal Fouzan Alhikami",
+  "short_name": "A. F. Alhikami",
+  "description": "Teacher, writer and speaker in Malayalam. Hafiz of the Qur'an, student at the Islamic University of Madinah.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#15583d",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
