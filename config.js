@@ -53,18 +53,10 @@ window.SITE_CONFIG = {
     morph: false,         /* cut in the reading-first pass */
     easter: true,         /* typing his family name sets off confetti */
     qr: true,             /* scannable card for the site address */
-    feeds: true,          /* latest posts, shipped as static JSON */
     dissolve: false,      /* cut in the reading-first pass: decoration without meaning */
     progress: true,       /* reading progress bar, CSS scroll-driven with a fallback */
     numeral3d: true,      /* WebGL extruded hero numerals */
     recruiterMode: true
-  },
-  /* live widgets read public feeds, no account, cached in the browser */
-  feeds: {
-    blogger: 'https://deewanbyfouzan.blogspot.com/feeds/posts/default?alt=json',
-    youtubeChannelId: '',
-    githubUser: '',
-    cacheMinutes: 60
   },
   videoSlots: 5,
   version: '3.2'

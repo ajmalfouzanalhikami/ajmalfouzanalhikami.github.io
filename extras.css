@@ -169,11 +169,6 @@ html.tod-night .x-tod i{background:#f7e3bb;box-shadow:0 0 0 3px rgba(247,227,187
 .x-qr .u{font-size:12.5px;letter-spacing:.04em;color:#12306f;text-decoration:none;word-break:break-all;max-width:230px}
 .x-qr .u b{display:block;font-weight:600}
 
-/* latest posts */
-.x-feed{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:2px;max-width:72ch}
-.x-feed li a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 2px;border-bottom:1px solid rgba(18,48,111,.12);color:#12306f;text-decoration:none;font-size:15.5px;line-height:1.4}
-.x-feed li a:hover{color:#b4562f}
-.x-feed time{font-size:11.5px;letter-spacing:.08em;color:#7b869c;white-space:nowrap}
 .x-diss{position:fixed;inset:0;pointer-events:none;z-index:52}
 
 /* cross-document view transitions where the browser supports them */

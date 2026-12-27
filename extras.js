@@ -683,25 +683,6 @@
   }
 
 
-  /* ---------- 22. latest posts, fetched at build time and shipped as JSON ---------- */
-  function feeds() {
-    var host = document.querySelector('#writing .wrap') || document.getElementById('writing');
-    if (!host || document.querySelector('.x-feed')) return;
-    fetch('assets/feeds.json').then(function (r) { return r.json(); }).then(function (d) {
-      if (!d || !d.posts || !d.posts.length) return;
-      var ul = el('ul', 'x-feed');
-      d.posts.forEach(function (p) {
-        var li = el('li');
-        var a = el('a');
-        a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
-        var t = el('span'); t.textContent = p.title;
-        var tm = el('time'); tm.dateTime = p.published; tm.textContent = p.published;
-        a.appendChild(t); a.appendChild(tm); li.appendChild(a); ul.appendChild(li);
-      });
-      host.appendChild(ul);
-    }).catch(function () { /* no feed, no list */ });
-  }
-
 
   /* ---------- 23. a dissolve of particles where one section hands over to the next ---------- */
   function dissolve() {
@@ -963,7 +944,6 @@
       [on('morph'), morph],
       [on('easter'), easter],
       [on('qr'), qrCard],
-      [on('feeds'), feeds],
       [on('dissolve'), dissolve],
       [true, relabel],
       [on('progress'), progress],
