@@ -743,3 +743,34 @@ html.motion-paused *{animation-play-state:paused!important}
   .eyebrow::before{width:20px}
   html[lang="ml"] .eyebrow,html[lang="ta"] .eyebrow{font-size:.76rem}
 }
+
+/* with the reveal flag off (or motion reduced), nothing may stay hidden */
+html.no-reveals .rv,html.no-reveals .pop-item,html.no-reveals .pop-card{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){
+  .rv,.pop-item,.pop-card{opacity:1!important;transform:none!important}
+}
+
+/* word-by-word lighting in the About prose */
+.w{transition:opacity .55s ease,color .55s ease;opacity:.22}
+.w.lit{opacity:1}
+html.no-reveals .w{opacity:1}
+@media (prefers-reduced-motion:reduce){.w{opacity:1!important}}
+
+/* Madinah local time */
+.localtime{display:inline-flex;align-items:center;gap:10px;margin:22px 0 0;font-family:var(--sans);
+  font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.lt-dot{width:7px;height:7px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 4px rgba(15,139,134,.16);
+  animation:live 2.6s ease-in-out infinite}
+@keyframes live{0%,100%{opacity:1}50%{opacity:.35}}
+.lt-time{font-variant-numeric:tabular-nums;color:var(--deep);font-weight:600;letter-spacing:.06em}
+html[lang="ml"] .localtime,html[lang="ta"] .localtime,html[lang="ar"] .localtime,html[lang="ur"] .localtime{letter-spacing:0;text-transform:none;font-size:.78rem}
+@media (prefers-reduced-motion:reduce){.lt-dot{animation:none}}
+
+/* recruiter mode: no canvas, no reveals, no marquee, everything instantly there */
+html.simple #bg3d,html.simple .marquee,html.simple .orbit,html.simple .pause-motion .pm-on{display:none!important}
+html.simple .rv,html.simple .pop-item,html.simple .pop-card{opacity:1!important;transform:none!important;transition:none!important}
+html.simple .w{opacity:1!important}
+html.simple *{animation-duration:.001s!important;animation-delay:0s!important}
+html.simple .hero{background:var(--deep)!important}
+html.simple #pre{display:none!important}
+@media (max-width:520px){.simple-toggle .pm-txt{display:inline}}

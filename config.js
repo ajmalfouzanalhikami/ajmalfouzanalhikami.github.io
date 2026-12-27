@@ -26,7 +26,7 @@ window.SITE_CONFIG = {
     askMe: false,         /* local answer engine, no key, no external call */
     sound: false,         /* muted by default */
     commandMenu: false,
-    recruiterMode: false
+    recruiterMode: true
   },
   /* live widgets read public feeds, no account, cached in the browser */
   feeds: {

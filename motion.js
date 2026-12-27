@@ -294,6 +294,99 @@
     lab.setAttribute('data-off', 'Resume motion');
   }
 
+
+  /* ---------- 9. about: the prose lights up word by word as it is read ---------- */
+  function wordLight() {
+    if (!on('reveals') || reduce) return;
+    /* unwrap first, so a language switch cannot nest the spans */
+    $$('#about .w').forEach(function (w) {
+      var parent = w.parentNode;
+      parent.replaceChild(document.createTextNode(w.textContent), w);
+      parent.normalize();
+    });
+    var ps = $$('#about .prose p');
+    ps.forEach(function (p) {
+      if (p.dataset.lit && $$('.w', p).length) return;
+      var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while ((n = walker.nextNode())) if (n.nodeValue.trim()) nodes.push(n);
+      nodes.forEach(function (tn) {
+        var parts = tn.nodeValue.split(/(\s+)/);
+        var frag = document.createDocumentFragment();
+        parts.forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var s = document.createElement('span');
+          s.className = 'w';
+          s.textContent = part;
+          frag.appendChild(s);
+        });
+        tn.parentNode.replaceChild(frag, tn);
+      });
+      p.dataset.lit = '1';
+    });
+    var words = $$('#about .prose .w');
+    if (!words.length) return;
+    var ticking = false;
+    function paint() {
+      ticking = false;
+      var host = $('#about');
+      var r = host.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var total = r.height + vh * 0.6;
+      var p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (total * 0.75)));
+      var upto = Math.round(p * words.length);
+      words.forEach(function (w, i) { w.classList.toggle('lit', i < upto); });
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    document.addEventListener('langchange', function () { setTimeout(function () { $$('#about .prose p').forEach(function (p) { delete p.dataset.lit; }); wordLight(); paint(); }, 30); });
+    paint();
+  }
+
+
+  /* ---------- 10. Madinah local time ---------- */
+  function localTime() {
+    var host = $('[data-localtime]');
+    if (!host) return;
+    var el = $('.lt-time', host);
+    function tick() {
+      try {
+        el.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Riyadh', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+      } catch (e) { el.textContent = ''; }
+    }
+    tick();
+    setInterval(tick, 20000);
+  }
+
+
+  /* ---------- 11. recruiter mode: one click to a plain, fast page ---------- */
+  function simpleMode() {
+    if (!on('recruiterMode')) return;
+    var saved = null;
+    try { saved = localStorage.getItem('simple'); } catch (e) {}
+    var simple = saved === '1' || /[?&]simple=1/.test(location.search);
+    function apply(v) {
+      document.documentElement.classList.toggle('simple', v);
+      var b = document.querySelector('.simple-toggle');
+      if (b) b.setAttribute('aria-pressed', v ? 'true' : 'false');
+    }
+    apply(simple);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'simple-toggle pause-motion';
+    b.style.insetInlineEnd = 'auto';
+    b.style.insetInlineStart = '16px';
+    b.setAttribute('aria-pressed', simple ? 'true' : 'false');
+    b.innerHTML = '<span class="pm-txt">Simple view</span>';
+    document.body.appendChild(b);
+    b.addEventListener('click', function () {
+      simple = !simple;
+      try { localStorage.setItem('simple', simple ? '1' : '0'); } catch (e) {}
+      apply(simple);
+      if (simple && window.__lenis) window.__lenis.start();
+    });
+  }
+
   var F = (window.SITE_CONFIG && window.SITE_CONFIG.features) || {};
   function on(k) { return F[k] !== false; }
   function smooth() {
@@ -304,6 +397,7 @@
   }
   function boot() {
     smooth();
+    if (!on('reveals') || !on('popCards')) document.documentElement.classList.add('no-reveals');
     if (on('spine')) buildSpine();
     if (on('reveals')) choreograph();
     if (on('odometers')) counters();
@@ -312,6 +406,9 @@
     if (on('popCards')) pops();
     if (on('skillsOrbit')) orbit();
     pauseButton();
+    wordLight();
+    localTime();
+    simpleMode();
     if (window.applyLang) window.applyLang(document.documentElement.getAttribute('lang') || 'en');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -44,6 +44,7 @@
     html.setAttribute('dir', RTL[lang] ? 'rtl' : 'ltr');
     setMeta(lang);
     setMonths(lang);
+    document.dispatchEvent(new Event('langchange'));
     if (lang === 'en' || lang === 'ml') return;
     var dict = DICT[lang]; if (!dict) return;
     document.querySelectorAll('[data-k]').forEach(function (el) {
@@ -52,6 +53,7 @@
       if (!el.dataset.orig) el.dataset.orig = el.innerHTML;
       el.textContent = v;
     });
+    document.dispatchEvent(new Event('langchange'));
     document.querySelectorAll('img[alt]').forEach(function (img) {
       if (!img.dataset.alt) img.dataset.alt = img.alt;
       var cap = img.closest('figure') && img.closest('figure').querySelector('[data-k]');
