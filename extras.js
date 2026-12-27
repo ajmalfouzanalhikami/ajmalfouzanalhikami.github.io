@@ -150,12 +150,13 @@
   /* ---------- 7. cursor trail ---------- */
   function trail() {
     if (reduce || !window.matchMedia('(pointer:fine)').matches) return;
-    var cv = el('canvas', 'x-trail'); document.body.appendChild(cv);
-    var ctx = cv.getContext('2d'), W, H, pts = [];
-    function size() { var dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    size(); addEventListener('resize', size);
+    var cv = null, ctx = null, W, H, pts = [];
+    function size() { if (!cv) return; var dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function ensure() { if (cv) return; cv = el('canvas', 'x-trail'); document.body.appendChild(cv); ctx = cv.getContext('2d'); size(); }
+    addEventListener('resize', size);
     var last = 0;
     addEventListener('pointermove', function (e) {
+      ensure();
       var t = performance.now(); if (t - last < 22) return; last = t;
       pts.push({ x: e.clientX, y: e.clientY, r: 2 + Math.random() * 2.4, c: PAL[(Math.random() * PAL.length) | 0], a: 1, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3 });
       if (pts.length > 90) pts.shift();
@@ -175,6 +176,12 @@
   /* ---------- 8. particle wave behind the contact band ---------- */
   function wave() {
     var host = document.getElementById('contact'); if (!host) return;
+    if (!('IntersectionObserver' in window)) return;
+    var io0 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { io0.disconnect(); build(); } });
+    }, { rootMargin: '400px 0px' });
+    io0.observe(host);
+    function build() {
     var cv = el('canvas', 'x-wave'); host.appendChild(cv);
     var ctx = cv.getContext('2d'), W, H, dpr;
     function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = host.clientWidth; H = 200; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
@@ -195,11 +202,18 @@
     }
     if (reduce) { draw(); return; }
     draw();
+    }
   }
 
   /* ---------- 9. physics stickers ---------- */
   function stickers() {
     var host = document.getElementById('contact'); if (!host) return;
+    if (!('IntersectionObserver' in window)) return;
+    var io0 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { io0.disconnect(); build(); } });
+    }, { rootMargin: '400px 0px' });
+    io0.observe(host);
+    function build() {
     var cv = el('canvas', 'x-stk'); cv.setAttribute('aria-hidden', 'true');
     host.appendChild(cv);
     var ctx = cv.getContext('2d'), W, H, dpr, balls = [], drag = null, raf = 0;
@@ -254,6 +268,7 @@
     if (reduce) return;
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !raf) step(); }); });
     io.observe(cv);
+    }
   }
 
   /* ---------- 10. before / after ---------- */
@@ -662,7 +677,8 @@
     var url = (window.SITE_CONFIG && window.SITE_CONFIG.siteUrl) || 'https://ajmalfouzanalhikami.github.io/';
     var card = el('div', 'x-qr');
     card.innerHTML = '<img src="assets/qr.svg" alt="QR code for this site" width="96" height="96">' +
-      '<a class="u" href="' + url + '"><b>ajmalfouzanalhikami.github.io</b></a>';
+      '<a class="u" href="' + url + '"><b></b></a>';
+    card.querySelector('.u b').textContent = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
     host.appendChild(card);
   }
 
@@ -690,13 +706,19 @@
   /* ---------- 23. a dissolve of particles where one section hands over to the next ---------- */
   function dissolve() {
     if (reduce) return;
-    var cv = el('canvas', 'x-diss');
-    cv.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(cv);
-    var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, ps = [], raf = 0;
-    function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    size(); addEventListener('resize', size);
+    var cv = null, ctx = null, W = 0, H = 0, dpr = 1, ps = [], raf = 0;
+    function ensure() {
+      if (cv) return;
+      cv = el('canvas', 'x-diss');
+      cv.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(cv);
+      ctx = cv.getContext('2d');
+      size();
+    }
+    function size() { if (!cv) return; dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    addEventListener('resize', size);
     function burst(y) {
+      ensure();
       var n = innerWidth < 700 ? 40 : 90;
       for (var i = 0; i < n; i++) {
         ps.push({ x: Math.random() * W, y: y + (Math.random() - 0.5) * 60, vx: (Math.random() - 0.5) * 1.6, vy: (Math.random() - 0.5) * 1.1, r: 1 + Math.random() * 2.2, a: 0.55 + Math.random() * 0.4, c: PAL[(Math.random() * PAL.length) | 0] });

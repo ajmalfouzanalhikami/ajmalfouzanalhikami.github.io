@@ -96,16 +96,23 @@ function mount(el, font, text) {
   function draw() { mesh.rotation.y = Math.sin(t * 0.6) * 0.16; mesh.rotation.x = Math.sin(t * 0.4) * 0.06; renderer.render(scene, cam); }
   draw();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => {
-      if (e.isIntersecting && !live) { live = true; loop(); }
-      if (!e.isIntersecting) live = false;
-    });
-  }, { threshold: 0.2 });
-  io.observe(cv);
+  let running = reduce;
+  if (!reduce) {
+    const vio = new IntersectionObserver(es => {
+      es.forEach(e => { running = e.isIntersecting; if (running) loop(); });
+    }, { threshold: 0.15 });
+    vio.observe(cv);
+  }
   function loop() {
-    if (!live) return;
+    if (!running) return;
     t += 0.012; draw(); requestAnimationFrame(loop);
   }
+  return {
+    dispose() {
+      running = false;
+      try { geo.dispose(); mat.dispose(); renderer.dispose(); } catch (e) {}
+      cv.remove();
+      el.textContent = String(text);
+    }
+  };
 }

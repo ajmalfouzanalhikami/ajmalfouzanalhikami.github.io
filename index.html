@@ -9,13 +9,13 @@
 <meta name="author" content="Ajmal Fouzan Alhikami">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://ajmalfouzanalhikami.github.io/">
-<link rel="alternate" hreflang="en" href="https://ajmalfouzanalhikami.github.io/?lang=en">
-<link rel="alternate" hreflang="ml" href="https://ajmalfouzanalhikami.github.io/?lang=ml">
-<link rel="alternate" hreflang="ar" href="https://ajmalfouzanalhikami.github.io/?lang=ar">
-<link rel="alternate" hreflang="ur" href="https://ajmalfouzanalhikami.github.io/?lang=ur">
-<link rel="alternate" hreflang="ta" href="https://ajmalfouzanalhikami.github.io/?lang=ta">
-<link rel="alternate" hreflang="fr" href="https://ajmalfouzanalhikami.github.io/?lang=fr">
-<link rel="alternate" hreflang="es" href="https://ajmalfouzanalhikami.github.io/?lang=es">
+<link rel="alternate" hreflang="en" href="https://ajmalfouzanalhikami.github.io/en/">
+<link rel="alternate" hreflang="ml" href="https://ajmalfouzanalhikami.github.io/ml/">
+<link rel="alternate" hreflang="ar" href="https://ajmalfouzanalhikami.github.io/ar/">
+<link rel="alternate" hreflang="ur" href="https://ajmalfouzanalhikami.github.io/ur/">
+<link rel="alternate" hreflang="ta" href="https://ajmalfouzanalhikami.github.io/ta/">
+<link rel="alternate" hreflang="fr" href="https://ajmalfouzanalhikami.github.io/fr/">
+<link rel="alternate" hreflang="es" href="https://ajmalfouzanalhikami.github.io/es/">
 <link rel="alternate" hreflang="x-default" href="https://ajmalfouzanalhikami.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Ajmal Fouzan Alhikami">
@@ -45,9 +45,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Inter:wght@300..600&family=Noto+Serif+Malayalam:wght@300..600&family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="extras.css?v=13">
+<link rel="stylesheet" href="fonts/fonts.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,6 +93,8 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="extras.css?v=13">
 </head>
 <body class="lang-en">
 <canvas id="bg3d" aria-hidden="true"></canvas>
@@ -615,13 +615,18 @@
 <script src="vendor/lenis.min.js" defer></script>
 <script src="videos.js" defer></script>
 <script src="motion.js" defer></script>
-<script src="extras.js?v=24" defer></script>
+<script src="extras.js?v=25" defer></script>
 <script src="app.js" defer></script>
 
 <script>
-(function(){function add(src){var t=document.createElement("script");t.type="module";t.src=src;document.body.appendChild(t);}
-function go(){add("scene3d.js");setTimeout(function(){add("numerals3d.js?v=23");},350);}
-if(document.readyState==="complete"){go();}else{addEventListener("load",go);}})();
+(function(){
+  function add(src){var t=document.createElement("script");t.type="module";t.src=src;document.body.appendChild(t);}
+  function go(){
+    setTimeout(function(){add("scene3d.js");},900);
+    setTimeout(function(){add("numerals3d.js?v=27");},2600);
+  }
+  if(document.readyState==="complete"){go();}else{addEventListener("load",go);}
+})();
 </script>
 </body>
 </html>
