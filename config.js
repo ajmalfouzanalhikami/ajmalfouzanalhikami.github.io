@@ -17,9 +17,9 @@ window.SITE_CONFIG = {
     videos: true,         /* the five talk embeds */
     pointerFx: true,      /* desktop spotlight and magnetic buttons */
     magnetic: true,
-    grain: true,          /* film grain overlay */
+    grain: false,         /* off: it cost paint time and added nothing on a phone */
     pwa: true,            /* install prompt, only when the browser offers it */
-    scramble: true,       /* Latin-script headings only, never Arabic, Urdu, Malayalam or Tamil */
+    scramble: false,      /* off: it reads as broken text on a phone */
     tilt: true,           /* phone tilt, asks permission on first tap */
 
     /* built, switched off until the material or the account exists */
@@ -32,14 +32,14 @@ window.SITE_CONFIG = {
     askMe: true,          /* local answer engine, no key, no external call */
     sound: true,          /* silent until the speaker button is tapped */
     commandMenu: true,    /* Cmd/Ctrl-K jump menu */
-    radialMenu: true,     /* round menu on small screens */
+    radialMenu: false,    /* replaced by the menu sheet on phones: it said nothing */
     nameRing: true,       /* rotating name ring above the footer */
     fillHead: true,       /* outline headings that fill on arrival */
     extrude: true,        /* layered numerals on the hero stats */
     glass: true,          /* frosted panels on the talk cards */
     cursorTrail: true,    /* desktop pointer trail */
     particleWave: true,   /* dot wave in the contact band */
-    stickers: true,       /* draggable tile discs in the contact band */
+    stickers: false,      /* cut in the reading-first pass */
     beforeAfter: true,    /* untreated / treated comparison in the gallery */
     haptics: true,        /* short tap feedback where the phone supports it */
     editPanel: true,      /* ?edit=1 opens the copy-editing panel */
@@ -47,14 +47,14 @@ window.SITE_CONFIG = {
     projects: true,       /* the carousel of the work, with case-study sheets */
     ripple: true,         /* ripple distortion on the gallery photographs */
     bento: true,          /* bento grid holding the subjects orbit and the numbers */
-    reel: true,           /* the talk reel that opens up on scroll */
+    reel: false,          /* cut in the reading-first pass: it interrupted reading */
     timeOfDay: true,      /* the page tint follows the hour in Madinah */
     mesh: true,           /* slow animated gradient mesh behind the page */
-    morph: true,          /* the tile star turns as the page scrolls */
+    morph: false,         /* cut in the reading-first pass */
     easter: true,         /* typing his family name sets off confetti */
     qr: true,             /* scannable card for the site address */
     feeds: true,          /* latest posts, shipped as static JSON */
-    dissolve: true,       /* particles where one section hands over to the next */
+    dissolve: false,      /* cut in the reading-first pass: decoration without meaning */
     progress: true,       /* reading progress bar, CSS scroll-driven with a fallback */
     numeral3d: true,      /* WebGL extruded hero numerals */
     recruiterMode: true

@@ -754,13 +754,13 @@
 
   /* ---------- 24. the control labels I added, in all seven languages ---------- */
   var LBL = {
-    en: { menu: 'Menu', pause: 'Pause motion', simple: 'Simple view', install: 'Install app', turn: 'Turn the ring', prev: 'Previous', next: 'Next', close: 'Close', untreated: 'Untreated', treated: 'Gallery treatment', qr: 'QR code for this site', play: 'Play the first talk', subj: 'Subjects' },
-    ml: { menu: 'മെനു', pause: 'ചലനം നിർത്തുക', simple: 'ലളിത ദൃശ്യം', install: 'ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക', turn: 'വളയം തിരിക്കുക', prev: 'മുമ്പത്തേത്', next: 'അടുത്തത്', close: 'അടയ്ക്കുക', untreated: 'യഥാർത്ഥ ചിത്രം', treated: 'ഗാലറി രൂപം', qr: 'ഈ സൈറ്റിന്റെ QR കോഡ്', play: 'ആദ്യ പ്രഭാഷണം കാണുക', subj: 'വിഷയങ്ങൾ' },
-    ar: { menu: 'القائمة', pause: 'إيقاف الحركة', simple: 'عرض مبسّط', install: 'تثبيت التطبيق', turn: 'أدر الحلقة', prev: 'السابق', next: 'التالي', close: 'إغلاق', untreated: 'الصورة الأصلية', treated: 'معالجة المعرض', qr: 'رمز QR لهذا الموقع', play: 'شاهد أول محاضرة', subj: 'المواد' },
-    ur: { menu: 'مینو', pause: 'حرکت روکیں', simple: 'سادہ منظر', install: 'ایپ انسٹال کریں', turn: 'حلقہ گھمائیں', prev: 'پچھلا', next: 'اگلا', close: 'بند کریں', untreated: 'اصل تصویر', treated: 'گیلری شکل', qr: 'اس سائٹ کا QR کوڈ', play: 'پہلا لیکچر دیکھیں', subj: 'موضوعات' },
-    ta: { menu: 'பட்டி', pause: 'இயக்கத்தை நிறுத்து', simple: 'எளிய காட்சி', install: 'செயலியை நிறுவு', turn: 'வளையத்தை சுழற்று', prev: 'முந்தைய', next: 'அடுத்த', close: 'மூடு', untreated: 'அசல் படம்', treated: 'காட்சி வடிவம்', qr: 'இந்த தளத்தின் QR குறியீடு', play: 'முதல் உரையைப் பார்', subj: 'பாடங்கள்' },
-    fr: { menu: 'Menu', pause: 'Mettre en pause', simple: 'Vue simple', install: 'Installer l\u2019app', turn: 'Tourner l\u2019anneau', prev: 'Précédent', next: 'Suivant', close: 'Fermer', untreated: 'Photo d\u2019origine', treated: 'Traitement galerie', qr: 'Code QR de ce site', play: 'Voir la première intervention', subj: 'Sujets' },
-    es: { menu: 'Menú', pause: 'Pausar movimiento', simple: 'Vista simple', install: 'Instalar la app', turn: 'Girar el anillo', prev: 'Anterior', next: 'Siguiente', close: 'Cerrar', untreated: 'Foto original', treated: 'Tratamiento de galería', qr: 'Código QR de este sitio', play: 'Ver la primera charla', subj: 'Materias' }
+    en: { menu: 'Menu', pause: 'Pause motion', simple: 'Simple view', install: 'Install app', simpleOn: 'Simple view is on', simpleOff: 'Turn effects back on', jump: 'Jump to a section', turn: 'Turn the ring', prev: 'Previous', next: 'Next', close: 'Close', untreated: 'Untreated', treated: 'Gallery treatment', qr: 'QR code for this site', play: 'Play the first talk', subj: 'Subjects' },
+    ml: { menu: 'മെനു', pause: 'ചലനം നിർത്തുക', simple: 'ലളിത ദൃശ്യം', install: 'ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക', simpleOn: 'ലളിത ദൃശ്യം ഓൺ ആണ്', simpleOff: 'ഇഫക്ടുകൾ തിരികെ വയ്ക്കുക', jump: 'ഒരു ഭാഗത്തേക്ക് പോകുക', turn: 'വളയം തിരിക്കുക', prev: 'മുമ്പത്തേത്', next: 'അടുത്തത്', close: 'അടയ്ക്കുക', untreated: 'യഥാർത്ഥ ചിത്രം', treated: 'ഗാലറി രൂപം', qr: 'ഈ സൈറ്റിന്റെ QR കോഡ്', play: 'ആദ്യ പ്രഭാഷണം കാണുക', subj: 'വിഷയങ്ങൾ' },
+    ar: { menu: 'القائمة', pause: 'إيقاف الحركة', simple: 'عرض مبسّط', install: 'تثبيت التطبيق', simpleOn: 'العرض المبسّط مفعّل', simpleOff: 'أعد تشغيل التأثيرات', jump: 'انتقل إلى قسم', turn: 'أدر الحلقة', prev: 'السابق', next: 'التالي', close: 'إغلاق', untreated: 'الصورة الأصلية', treated: 'معالجة المعرض', qr: 'رمز QR لهذا الموقع', play: 'شاهد أول محاضرة', subj: 'المواد' },
+    ur: { menu: 'مینو', pause: 'حرکت روکیں', simple: 'سادہ منظر', install: 'ایپ انسٹال کریں', simpleOn: 'سادہ منظر فعال ہے', simpleOff: 'اثرات واپس لائیں', jump: 'کسی حصے پر جائیں', turn: 'حلقہ گھمائیں', prev: 'پچھلا', next: 'اگلا', close: 'بند کریں', untreated: 'اصل تصویر', treated: 'گیلری شکل', qr: 'اس سائٹ کا QR کوڈ', play: 'پہلا لیکچر دیکھیں', subj: 'موضوعات' },
+    ta: { menu: 'பட்டி', pause: 'இயக்கத்தை நிறுத்து', simple: 'எளிய காட்சி', install: 'செயலியை நிறுவு', simpleOn: 'எளிய காட்சி இயக்கத்தில்', simpleOff: 'விளைவுகளை மீண்டும் இயக்கு', jump: 'ஒரு பகுதிக்கு செல்', turn: 'வளையத்தை சுழற்று', prev: 'முந்தைய', next: 'அடுத்த', close: 'மூடு', untreated: 'அசல் படம்', treated: 'காட்சி வடிவம்', qr: 'இந்த தளத்தின் QR குறியீடு', play: 'முதல் உரையைப் பார்', subj: 'பாடங்கள்' },
+    fr: { menu: 'Menu', pause: 'Mettre en pause', simple: 'Vue simple', install: 'Installer l\u2019app', simpleOn: 'Vue simple activée', simpleOff: 'Réactiver les effets', jump: 'Aller à une section', turn: 'Tourner l\u2019anneau', prev: 'Précédent', next: 'Suivant', close: 'Fermer', untreated: 'Photo d\u2019origine', treated: 'Traitement galerie', qr: 'Code QR de ce site', play: 'Voir la première intervention', subj: 'Sujets' },
+    es: { menu: 'Menú', pause: 'Pausar movimiento', simple: 'Vista simple', install: 'Instalar la app', simpleOn: 'Vista simple activada', simpleOff: 'Reactivar los efectos', jump: 'Ir a una sección', turn: 'Girar el anillo', prev: 'Anterior', next: 'Siguiente', close: 'Cerrar', untreated: 'Foto original', treated: 'Tratamiento de galería', qr: 'Código QR de este sitio', play: 'Ver la primera charla', subj: 'Materias' }
   };
   function labelFor(k) {
     var l = document.documentElement.getAttribute('lang') || 'en';
@@ -783,8 +783,11 @@
     var pm = q('.pause-motion:not(.simple-toggle):not(.install-app) .pm-txt'); if (pm) pm.textContent = labelFor('pause');
     var st = q('.simple-toggle .pm-txt'); if (st) st.textContent = labelFor('simple');
     var ia = q('.install-app .pm-txt'); if (ia) ia.textContent = labelFor('install');
+    var nt = document.querySelectorAll('.x-navtools button');
+    if (nt[0]) nt[0].textContent = labelFor('simple');
+    if (nt[1]) nt[1].textContent = labelFor('pause');
     var l2 = document.documentElement.getAttribute('lang') || 'en';
-    if (document.body) document.body.className = document.body.className.replace(/\blang-[a-z]{2}\b/g, '').trim() + ' lang-' + l2;
+    if (document.body) { var bb = document.body; bb.className = bb.className.replace(/\blang-[a-z]{2}\b/g, '').trim(); bb.classList.add(l2 === 'ml' ? 'lang-ml' : 'lang-en'); }
     var tod = q('.x-tod'); if (tod) { var t = tod.querySelector('.x-tod-t'); if (t) { var l = document.documentElement.getAttribute('lang') || 'en'; var A = { en: 'Available', ml: 'ലഭ്യം', ar: 'متاح', ur: 'دستیاب', ta: 'கிடைக்கிறது', fr: 'Disponible', es: 'Disponible' }; t.textContent = A[l] || A.en; } }
   }
 
@@ -812,6 +815,78 @@
     var sk = document.querySelector('.skip, a[href^="#main"], a[href^="#content"]');
     return sk && sk.parentNode === document.body ? sk.nextSibling : document.body.firstChild;
   }
+
+  /* ---------- 26. nothing stays invisible ----------
+     The reveal observer is good when it fires, but a phone that scrolls fast,
+     or a browser that throttles the observer, can leave whole sections at
+     opacity 0. This walks the page on scroll and hands every element that has
+     reached the viewport its visible state, whatever the observer did. */
+  function revealSafety() {
+    var rvs = Array.prototype.slice.call(document.querySelectorAll('.rv, .pop-item'));
+    if (!rvs.length) return;
+    var queued = false;
+    function check() {
+      queued = false;
+      var h = innerHeight;
+      for (var i = rvs.length - 1; i >= 0; i--) {
+        var el = rvs[i];
+        if (el.classList.contains('in')) { rvs.splice(i, 1); continue; }
+        var r = el.getBoundingClientRect();
+        if (r.top < h * 0.94 && r.bottom > -40) { el.classList.add('in'); rvs.splice(i, 1); }
+      }
+    }
+    function onScroll() { if (!queued) { queued = true; requestAnimationFrame(check); } }
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    addEventListener('orientationchange', onScroll);
+    check();
+    /* and one sweep after the first paint, in case nothing scrolled yet */
+    setTimeout(check, 400);
+    setTimeout(check, 1600);
+  }
+
+
+  /* ---------- 27. the two switches live in the menu on a phone ---------- */
+  function navTools() {
+    var nav = document.querySelector('.nav');
+    if (!nav || document.querySelector('.x-navtools')) return;
+    var box = el('div', 'x-navtools');
+    function item(key, act) {
+      var b = el('button'); b.type = 'button';
+      b.textContent = labelFor(key);
+      b.addEventListener('click', function () { act(); nav.classList.remove('open'); });
+      box.appendChild(b);
+      return b;
+    }
+    item('jump', function () { var c = document.querySelector('.x-cmdbtn'); if (c) c.click(); else document.querySelector('.x-cmdk').classList.add('on'); });
+    var simpleBtn = document.querySelector('.simple-toggle');
+    if (simpleBtn) item('simple', function () { simpleBtn.click(); });
+    var pauseBtn = document.querySelector('.pause-motion:not(.simple-toggle):not(.install-app)');
+    if (pauseBtn) item('pause', function () { pauseBtn.click(); });
+    nav.appendChild(box);
+  }
+
+
+  /* ---------- 28. simple view announces itself ---------- */
+  function simpleNotice() {
+    if (!window.__simpleWatch) {
+      window.__simpleWatch = true;
+      new MutationObserver(function () { simpleNotice(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+    if (!document.documentElement.classList.contains('simple')) { var old = document.querySelector('.x-simplebar'); if (old) old.remove(); return; }
+    if (document.querySelector('.x-simplebar')) return;
+    var bar = el('div', 'x-simplebar');
+    var txt = el('span'); txt.textContent = labelFor('simpleOn');
+    var btn = el('button'); btn.type = 'button'; btn.textContent = labelFor('simpleOff');
+    btn.addEventListener('click', function () {
+      var t = document.querySelector('.simple-toggle');
+      if (t) t.click(); else { document.documentElement.classList.remove('simple'); try { localStorage.setItem('simple', '0'); } catch (e) {} }
+      bar.remove();
+    });
+    bar.appendChild(txt); bar.appendChild(btn);
+    document.body.appendChild(bar);
+  }
+
   function boot() {
     /* the persistent controls sit first in the tab order, not after the whole page */
     setTimeout(function () {
@@ -847,7 +922,10 @@
       [on('feeds'), feeds],
       [on('dissolve'), dissolve],
       [true, relabel],
-      [on('progress'), progress]
+      [on('progress'), progress],
+      [on('reveals'), revealSafety],
+      [true, navTools],
+      [true, simpleNotice]
     ];
     steps.forEach(function (s) { if (!s[0]) return; try { s[1](); } catch (e) { /* a missing slot never breaks the page */ } });
   }

@@ -34,10 +34,11 @@
 <meta name="twitter:description" content="Ajmal Fouzan Alhikami est hafiz du Coran, étudiant à l’Université islamique de Médine, et enseignant, auteur et conférencier malayalam de Thiruvananthapuram.">
 <meta name="twitter:image" content="https://ajmalfouzanalhikami.github.io/assets/og.png">
 <meta name="theme-color" content="#12306f">
-<link rel="preload" as="image" href="assets/img/hero.jpg" fetchpriority="high">
-<script src="config.js?v=7"></script>
+<link rel="preload" as="image" href="assets/img/hero-720.webp" imagesrcset="assets/img/hero-720.webp 720w, assets/img/hero.webp 1100w" imagesizes="(max-width:860px) 92vw, 520px" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/about-720.webp" imagesrcset="assets/img/about-720.webp 720w, assets/img/about.webp 1100w" imagesizes="(max-width:860px) 92vw, 520px" type="image/webp">
+<script src="config.js?v=8"></script>
 <script src="facts.js"></script>
-<script src="i18n.js"></script>
+<script src="i18n.js?v=11"></script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -52,7 +53,7 @@
       "@type": "Person",
       "@id": "https://ajmalfouzanalhikami.github.io/#person",
       "name": "Ajmal Fouzan Alhikami",
-      "alternateName": ["Ajmal Fouzan Al Hikami", "أجمل فوزان الحكيمي", "അജ്മൽ ഫൗസാൻ അൽഹികമി"],
+      "alternateName": ["Ajmal Fouzan Al Hikami", "أجمل فوزان الحكمي", "അജ്മൽ ഫൗസാൻ അൽഹികമി"],
       "url": "https://ajmalfouzanalhikami.github.io/",
       "jobTitle": "Teacher, writer and speaker",
       "description": "Hafiz of the Qur'an; student at the College of Arabic and Humanities, Islamic University of Madinah; teacher, writer and speaker in Malayalam.",
@@ -91,8 +92,9 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=2">
-<link rel="stylesheet" href="extras.css?v=13">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="extras.css?v=16">
+<link rel="stylesheet" href="read.css?v=11">
 </head>
 <body class="lang-en">
 <canvas id="bg3d" aria-hidden="true"></canvas>
@@ -139,7 +141,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="en" data-k="x-12">Thiruvananthapuram &middot; Madinah</span><span class="ml">തിരുവനന്തപുരം &middot; മദീന</span></p>
         <h1><span class="l1"><span>Ajmal Fouzan</span></span><span class="l2"><span>Alhikami</span></span></h1>
-        <p class="ar-name" dir="rtl" lang="ar">أجمل فوزان الحكيمي</p>
+        <p class="ar-name" dir="rtl" lang="ar">أجمل فوزان الحكمي</p>
         <div class="rule"></div>
         <p class="lede">
           <span class="en" data-k="x-13">Hafiz of the Qur'an. Student of Arabic and the humanities at the Islamic University of Madinah. Teacher, writer and speaker in Malayalam.</span>
@@ -159,7 +161,7 @@
       <div class="hero-art">
         <span class="star-badge" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="16" y="16" width="32" height="32"/><rect x="16" y="16" width="32" height="32" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="5"/></svg></span>
         <div class="arch-frame">
-          <img src="assets/img/hero.webp" width="1100" height="1375" alt="Ajmal Fouzan Alhikami smiling in a red and white shemagh, outdoors in Madinah" fetchpriority="high" decoding="async">
+          <img src="assets/img/hero.webp" srcset="assets/img/hero-720.webp 720w, assets/img/hero.webp 1100w" sizes="(max-width:860px) 92vw, 520px" width="1100" height="1375" alt="Ajmal Fouzan Alhikami smiling in a red and white shemagh, outdoors in Madinah" fetchpriority="high" decoding="async">
           <span class="arch-cap"><span class="en" data-k="x-20">Madinah</span><span class="ml">മദീന</span></span>
         </div>
       </div>
@@ -184,7 +186,7 @@
       <div class="rv" style="--d:.12s">
         <figure class="portrait rv" style="--d:.12s">
           <div class="frame">
-            <img src="assets/img/about.webp" width="950" height="1187" loading="lazy" decoding="async" alt="Ajmal Fouzan Alhikami seated in a white thobe against a patterned wall">
+            <img src="assets/img/about.webp" srcset="assets/img/about-720.webp 720w, assets/img/about.webp 1100w" sizes="(max-width:860px) 92vw, 520px" width="950" height="1187" loading="lazy" decoding="async" alt="Ajmal Fouzan Alhikami seated in a white thobe against a patterned wall">
           </div>
           <figcaption><span class="en" data-k="about-2">Thiruvananthapuram &middot; Madinah</span><span class="ml">തിരുവനന്തപുരം &middot; മദീന</span></figcaption>
         </figure>
@@ -493,11 +495,11 @@
     <p class="prose rv" style="margin-bottom:30px"><span class="en" data-k="gallery-2">Ten frames from Madinah, from the classroom and from the stage. Open any one to see it larger.</span><span class="ml">മദീനയിൽ നിന്നും ക്ലാസ് മുറിയിൽ നിന്നും വേദിയിൽ നിന്നുമുള്ള പത്ത് ചിത്രങ്ങൾ. വലുതായി കാണാൻ ഏതെങ്കിലും ഒന്ന് തുറക്കുക.</span></p>
     <div class="gallery">
       <figure>
-        <img src="assets/img/hero.webp" width="1100" height="1375" loading="lazy" decoding="async" alt="Ajmal Fouzan Alhikami smiling in a red and white shemagh, outdoors in Madinah">
+        <img src="assets/img/hero.webp" srcset="assets/img/hero-720.webp 720w, assets/img/hero.webp 1100w" sizes="(max-width:860px) 92vw, 520px" width="1100" height="1375" loading="lazy" decoding="async" alt="Ajmal Fouzan Alhikami smiling in a red and white shemagh, outdoors in Madinah">
         <figcaption><span class="en" data-k="gallery-3">Madinah</span><span class="ml">മദീന</span></figcaption>
       </figure>
       <figure>
-        <img src="assets/img/about.webp" width="950" height="1187" loading="lazy" decoding="async" alt="Ajmal Fouzan Alhikami seated in a white thobe against a patterned wall">
+        <img src="assets/img/about.webp" srcset="assets/img/about-720.webp 720w, assets/img/about.webp 1100w" sizes="(max-width:860px) 92vw, 520px" width="950" height="1187" loading="lazy" decoding="async" alt="Ajmal Fouzan Alhikami seated in a white thobe against a patterned wall">
         <figcaption><span class="en" data-k="gallery-4">At home in the thobe</span><span class="ml">വെള്ള തൗബിൽ</span></figcaption>
       </figure>
       <figure>
@@ -613,14 +615,14 @@
 <script src="vendor/lenis.min.js" defer></script>
 <script src="videos.js" defer></script>
 <script src="motion.js" defer></script>
-<script src="extras.js?v=27" defer></script>
+<script src="extras.js?v=35" defer></script>
 <script src="app.js" defer></script>
 
 <script>
 (function(){
   function add(src){var t=document.createElement("script");t.type="module";t.src=src;document.body.appendChild(t);}
   function go(){
-    setTimeout(function(){add("scene3d.js");},900);
+    setTimeout(function(){add("scene3d.js?v=43");},400);
     setTimeout(function(){add("numerals3d.js?v=27");},2600);
   }
   if(document.readyState==="complete"){go();}else{addEventListener("load",go);}

@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Reading-first layer. Overrides only: bigger type, calmer rhythm, quieter
+   colour, photographs as composition. Nothing here changes the content.
+   ========================================================================== */
+
+:root{
+  --ink:#16233c;
+  --ink-soft:#3f4a63;
+  --rule:rgba(22,35,60,.14);
+  --measure:62ch;
+  --step:clamp(56px,9vw,104px);
+}
+
+body{
+  font-size:clamp(16.5px,1.05vw + 12px,18.5px);
+  line-height:1.72;
+  letter-spacing:.002em;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---- reading measure and rhythm ---- */
+.wrap{max-width:1120px;padding-inline:clamp(18px,4vw,40px)}
+.prose,.lede{max-width:var(--measure)}
+.prose p{margin:0 0 1.15em}
+.prose p:last-child{margin-bottom:0}
+p,li{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+
+section{padding-block:var(--step)}
+section + section{border-top:1px solid var(--rule)}
+
+/* ---- section heads: number, title, hairline ---- */
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(20px,3vw,34px)}
+.sec-num{font-size:12px;letter-spacing:.18em;color:var(--terracotta,#b4562f);opacity:.85}
+.sec-head h2{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.5rem);line-height:1.12;letter-spacing:-.012em;margin:0}
+.sec-head .line{flex:1;height:1px;background:var(--rule)}
+
+/* ---- hero: calm, legible, one clear line ---- */
+.hero{padding-block:clamp(48px,10vh,110px) clamp(40px,8vh,90px)}
+.hero h1{font-size:clamp(2.5rem,1.6rem + 5.2vw,5.2rem);line-height:1.02;letter-spacing:-.022em;margin:.1em 0 .18em}
+.hero .lede{font-size:clamp(1.05rem,.98rem + .35vw,1.28rem);line-height:1.6;max-width:48ch;color:var(--ink-soft)}
+.hero .eyebrow{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);opacity:.9}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:13.5px;color:var(--ink-soft)}
+.hero-meta span{position:relative;padding-inline-start:14px}
+.hero-meta span::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--turquoise,#1d6b7a);opacity:.7}
+
+/* ---- photographs as composition, never a wall ---- */
+.frame{overflow:hidden;border-radius:12px;background:rgba(18,48,111,.05)}
+.frame img{display:block;width:100%;height:auto}
+.fig{margin:clamp(26px,4vw,44px) 0 0}
+.fig figcaption{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);opacity:.8;margin-top:10px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:clamp(10px,1.6vw,18px)}
+.gallery figure{margin:0;cursor:zoom-in}
+.gallery img{aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.gallery figcaption{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:8px}
+
+/* ---- cards and lists: quiet, not boxes ---- */
+.cards,.chans,.duo,.rows,.tiles{display:grid;gap:clamp(12px,2vw,20px)}
+.acc{border-bottom:1px solid var(--rule)}
+.acc summary{padding:16px 0;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+
+/* ---- links: underline on hover only, always a colour cue ---- */
+.prose a,.body a{color:var(--cobalt,#12306f);text-decoration:none;box-shadow:inset 0 -1px 0 rgba(18,48,111,.35)}
+.prose a:hover,.body a:hover{box-shadow:inset 0 -1px 0 rgba(18,48,111,.9)}
+
+/* ---- the accent layer steps back so the words lead ---- */
+#bg3d{opacity:.5}
+.marquee{opacity:.75}
+.spine{opacity:.7}
+
+/* ---- phones: nothing hidden, nothing oversized, nothing twitchy ---- */
+@media (max-width:860px){
+  .js .rv,.js .pop-item,.js .pop-card{opacity:1!important;transform:none!important;transition:none!important}
+  #bg3d{opacity:.34}
+  .marquee,.spine,.x-cyl{display:none}
+  .hero-meta{font-size:13px}
+  section{padding-block:calc(var(--step) * .8)}
+  .prose,.lede{max-width:none}
+}
+
+/* ---- reduced motion: the page simply is ---- */
+@media (prefers-reduced-motion:reduce){
+  .js .rv,.js .pop-item,.js .pop-card{opacity:1!important;transform:none!important}
+}
+
+/* ---- phones: one quiet control surface, not six floating pills ---- */
+@media (max-width:860px){
+  .x-snd,.pause-motion,.simple-toggle,.install-app,.x-rad,.x-cmdbtn{display:none!important}
+  #totop{width:40px;height:40px;bottom:14px;left:auto;right:14px;inset-inline-start:auto!important;inset-inline-end:14px!important;transform:none!important}
+  #totop.show{transform:none!important}
+  /* the opening reads first, the portrait follows at a human size */
+  .hero-copy{order:1}
+  .hero-art{order:2;margin-top:22px}
+  .hero img{max-height:34vh}
+  .portrait .frame,.portrait .frame img{max-height:46vh}
+  .fig img,.fig-wide img{max-height:40vh}
+}
+.x-navtools{display:none}
+@media (max-width:860px){
+  .x-navtools{display:flex;flex-direction:column;gap:2px;margin-top:10px;border-top:1px solid var(--rule);padding-top:10px}
+  .x-navtools button{all:unset;cursor:pointer;padding:11px 2px;font-size:15px;color:var(--cobalt,#12306f);display:flex;justify-content:space-between;align-items:center}
+  .x-navtools button::after{content:"›";opacity:.5}
+}
+
+/* ---- the hero is dark: its type has to be light ---- */
+.hero .lede{color:rgba(250,243,227,.9)}
+.hero .eyebrow{color:rgba(250,243,227,.68)}
+.hero-meta{color:rgba(250,243,227,.78)}
+.hero-meta span::before{background:rgba(247,227,187,.8)}
+
+/* ---- the menu on a phone is a solid sheet, not a ghost ---- */
+@media (max-width:860px){
+  .nav{position:fixed;inset:64px 0 auto 0;background:#faf3e3;padding:18px clamp(18px,5vw,28px) 26px;
+       box-shadow:0 24px 50px rgba(9,24,58,.22);border-bottom:1px solid var(--rule);max-height:calc(100dvh - 64px);overflow:auto;z-index:70}
+  .nav a{display:block;padding:11px 2px;font-size:16px;border-bottom:1px solid var(--rule);color:var(--cobalt,#12306f)}
+  #bg3d{opacity:.22}
+}
+
+/* ---- the scene shows through the hero instead of hiding behind it ---- */
+.hero{background:linear-gradient(180deg,rgba(9,22,46,.82) 0%,rgba(9,22,46,.9) 55%,rgba(9,22,46,.96) 100%)}
+.hero::before{opacity:.2}
+
+/* ---- the menu is a sheet above everything, never behind the hero ---- */
+@media (max-width:860px){
+  header{position:relative;z-index:900}
+  .nav{z-index:950;background:#faf3e3!important;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .22s ease,transform .22s ease}
+  .nav.open{opacity:1;transform:none;pointer-events:auto}
+  /* a swipeable gallery is worth more on a phone than a column of big frames */
+  .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .gallery figure{flex:0 0 80vw;scroll-snap-align:center;margin:0}
+  .gallery img{height:52vh;width:100%;object-fit:cover;border-radius:12px}
+  .portrait .frame,.portrait .frame img{max-height:60vh}
+}
+
+/* ---- simple view says so ---- */
+.x-simplebar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:960;display:none;align-items:center;gap:12px;
+  background:#12306f;color:#faf3e3;padding:10px 12px 10px 16px;border-radius:999px;box-shadow:0 16px 40px rgba(9,24,58,.35);font-size:13px}
+html.simple .x-simplebar{display:flex}
+.x-simplebar button{border:0;border-radius:999px;background:#f7e3bb;color:#12306f;padding:7px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+@media (max-width:860px){.x-simplebar{bottom:70px;max-width:92vw}}
+
+/* ---- the header must sit above the hero when the scene is on ---- */
+body.has3d .site-head{z-index:900!important}
+@media (max-width:860px){
+  .site-head{overflow:visible}
+  .nav{position:absolute!important;top:100%;left:0;right:0;inset-inline:0;max-height:calc(100dvh - 64px);overflow:auto;
+       background:#faf3e3!important;padding:14px clamp(18px,5vw,28px) 24px;border-bottom:1px solid var(--rule);
+       box-shadow:0 26px 50px rgba(9,24,58,.25);z-index:950}
+}
+
+/* ---- the journey reads as years first ---- */
+.timeline .when{display:inline-block;font-family:var(--sans);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--terracotta,#b4562f)}
+.timeline .when:empty{display:none}
+.timeline li h3{margin:.25em 0 .35em;font-size:clamp(1.05rem,1rem + .5vw,1.3rem);line-height:1.25}
+@media (max-width:860px){
+  .timeline{padding-inline-start:18px}
+  .timeline li{padding-bottom:22px}
+}
+
+/* ---- accordions read as lists, not boxes ---- */
+.acc{border:0;border-bottom:1px solid var(--rule);background:transparent}
+.acc summary{list-style:none;display:flex;gap:14px;align-items:baseline;padding:16px 0}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::before{content:"+";font-family:var(--sans);font-size:15px;color:var(--terracotta,#b4562f);flex:0 0 14px}
+.acc[open] summary::before{content:"–"}
+.acc .body{padding:0 0 18px 28px;max-width:var(--measure)}
+.acc .body p{margin:0 0 .9em}
+.acc .org{display:block;margin-top:4px;font-size:13px;color:var(--ink-soft)}
+
+/* ---- the scene reads as atmosphere, not a smudge ---- */
+@media (max-width:860px){
+  #bg3d{opacity:.5}
+  .hero{background:linear-gradient(180deg,rgba(9,22,46,.7) 0%,rgba(9,22,46,.84) 55%,rgba(9,22,46,.94) 100%)}
+}
+
+/* ---- accordion: the marker sits beside the text, the org under it ---- */
+.acc summary{display:grid!important;grid-template-columns:16px 1fr;gap:6px 12px;align-items:start;padding:16px 0}
+.acc summary::before{content:"+";grid-row:1 / span 2;line-height:1.35;color:var(--terracotta,#b4562f)}
+.acc[open] summary::before{content:"–"}
+.acc summary .role{display:block;font-size:1.02rem;line-height:1.35;color:var(--ink)}
+.acc summary .org{display:block;grid-column:2;margin-top:2px;font-size:12.5px;letter-spacing:.02em;color:var(--ink-soft)}
+.acc summary .org a{color:var(--cobalt,#12306f)}
+.acc .body{padding:0 0 20px 28px}
+
+/* ---- a touch more scene on the opening screen ---- */
+@media (max-width:860px){
+  #bg3d{opacity:.62}
+  .hero{background:linear-gradient(180deg,rgba(9,22,46,.55) 0%,rgba(9,22,46,.78) 50%,rgba(9,22,46,.93) 100%)}
+  .hero::after{opacity:.75}
+}
+.acc summary .pm{display:none!important}
+@media (max-width:860px){
+  #bg3d{opacity:.8}
+  .hero{background:linear-gradient(180deg,rgba(9,22,46,.40) 0%,rgba(9,22,46,.58) 52%,rgba(9,22,46,.90) 100%)}
+  .hero .eyebrow,.hero h1,.hero .lede,.hero .chips{text-shadow:0 1px 20px rgba(9,22,46,.8)}
+}
+
+/* ---- small print must still pass contrast ---- */
+.ask-note{color:#4a5a72!important;font-size:.8rem!important}
+.ask-note,.ask .hint{opacity:1!important}
+
+/* ---- contact: body copy left, so long lines read easily on a phone ---- */
+@media (max-width:860px){
+  .contact p{text-align:left;margin-left:0;margin-right:0}
+  .contact .wrap{padding-inline:22px}
+}

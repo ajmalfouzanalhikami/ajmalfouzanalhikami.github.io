@@ -349,14 +349,14 @@ function init() {
     const t0 = performance.now();
     function tick() {
       const real = imgs.length ? loaded / imgs.length : 1;
-      const time = Math.min(1, (performance.now() - t0) / 1200);
+      const time = Math.min(1, (performance.now() - t0) / 600);
       const goal = Math.min(real, time) * 100;
       pct += (goal - pct) * 0.4;
       const shown = Math.min(99, Math.round(pct));
       pctEl.textContent = String(shown);
       barEl.style.transform = 'scaleX(' + (shown / 100).toFixed(3) + ')';
       const elapsed = performance.now() - t0;
-      if (!done && (shown >= 99 && (real > 0.98 || elapsed > 1500) || elapsed > 2400)) {
+      if (!done && (shown >= 99 && (real > 0.98 || elapsed > 650) || elapsed > 900)) {
         done = true;
         pctEl.textContent = '100';
         barEl.style.transform = 'scaleX(1)';
@@ -371,7 +371,7 @@ function init() {
     }
     requestAnimationFrame(tick);
   }
-  if (!reduce) curtain();
+  if (!reduce && window.innerWidth > 860) curtain();
 
   const lookAt = new THREE.Vector3();
   const clock = new THREE.Clock();

@@ -188,3 +188,17 @@ html.tod-night .x-tod i{background:#f7e3bb;box-shadow:0 0 0 3px rgba(247,227,187
 }
 @keyframes x-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 html[dir="rtl"] .x-progress{transform-origin:100% 50%}
+
+/* ---------- mobile first: photographs stay inside the screen ---------- */
+@media (max-width:860px){
+  .hero img{max-height:52vh;object-fit:cover;object-position:50% 22%}
+  .portrait .frame{max-height:58vh}
+  .portrait .frame img{max-height:58vh;object-fit:cover;object-position:50% 18%}
+  .fig img,.fig-wide img{max-height:46vh;object-fit:cover}
+  .gallery figure img{max-height:38vh;object-fit:cover}
+  .x-ba img{max-height:40vh;object-fit:cover}
+  section{padding-top:calc(var(--pad) * .62);padding-bottom:calc(var(--pad) * .62)}
+  .sec-head{margin-bottom:18px}
+  .prose{font-size:1.02rem;line-height:1.62}
+  .lede{font-size:1.06rem}
+}
