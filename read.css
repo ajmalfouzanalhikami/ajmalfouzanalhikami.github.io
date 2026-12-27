@@ -206,3 +206,29 @@ body.has3d .site-head{z-index:900!important}
   .contact p{text-align:left;margin-left:0;margin-right:0}
   .contact .wrap{padding-inline:22px}
 }
+
+/* ---- one script per page: the class follows html lang ---- */
+html:not([lang="ml"]) .ml{display:none!important}
+html[lang="ml"] .en{display:none!important}
+
+/* ---- the sheet's switches show their state ---- */
+.x-navtools button::after{content:"\203A";opacity:.5}
+.x-navtools button[data-toggle]::after{content:"\25CB";font-size:13px;opacity:.55;letter-spacing:0}
+.x-navtools button[data-toggle][aria-pressed="true"]::after{content:"\25CF";color:#b4462a;opacity:1}
+.nav .pause-motion,.nav .simple-toggle,.nav .x-snd{display:none!important}
+
+/* ---- RTL: the language pill needs room and its arrow on the other side ---- */
+@media (max-width:560px){
+  html[dir="rtl"] .lang-sw{padding:0 4px;min-width:86px;justify-content:center}
+  html[dir="rtl"] .lang-sw .globe{display:none}
+  html[dir="rtl"] .lang-sw select{max-width:none!important;min-width:76px;padding:7px 6px 7px 18px;
+    background-position:9px 50%,5px 50%}
+}
+
+/* ---- the sheet scrolls, and the simple-view bar stays out of its way ---- */
+@media (max-width:860px){
+  .nav.open{overflow-y:auto;-webkit-overflow-scrolling:touch;max-height:calc(100dvh - 62px);padding-bottom:26px}
+  .nav a{padding:15px 0}
+  .x-navtools button{padding:13px 2px}
+}
+html.nav-open .x-simplebar{display:none!important}

@@ -134,9 +134,10 @@
   if (mb && nav) {
     mb.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
+      document.documentElement.classList.toggle('nav-open', open);
       mb.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    $$('.nav a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); }); });
+    $$('.nav a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); document.documentElement.classList.remove('nav-open'); mb.setAttribute('aria-expanded', 'false'); }); });
   }
 
   /* ---------- filters ---------- */

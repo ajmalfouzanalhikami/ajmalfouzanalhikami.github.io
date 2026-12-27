@@ -42,7 +42,8 @@
     restore();
     html.setAttribute('lang', lang);
     html.setAttribute('dir', RTL[lang] ? 'rtl' : 'ltr');
-    if (document.body) { document.body.classList.remove('lang-en','lang-ml'); document.body.classList.add(lang === 'ml' ? 'lang-ml' : 'lang-en'); }
+    if (document.body) { document.body.classList.remove('lang-en','lang-ml'); document.body.classList.add('lang-' + lang); }
+    var sel = document.getElementById('lang'); if (sel && sel.value !== lang) { sel.value = lang; }
     setMeta(lang);
     setMonths(lang);
     document.dispatchEvent(new Event('langchange'));

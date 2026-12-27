@@ -754,19 +754,20 @@
 
   /* ---------- 24. the control labels I added, in all seven languages ---------- */
   var LBL = {
-    en: { menu: 'Menu', pause: 'Pause motion', simple: 'Simple view', install: 'Install app', simpleOn: 'Simple view is on', simpleOff: 'Turn effects back on', jump: 'Jump to a section', turn: 'Turn the ring', prev: 'Previous', next: 'Next', close: 'Close', untreated: 'Untreated', treated: 'Gallery treatment', qr: 'QR code for this site', play: 'Play the first talk', subj: 'Subjects' },
-    ml: { menu: 'മെനു', pause: 'ചലനം നിർത്തുക', simple: 'ലളിത ദൃശ്യം', install: 'ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക', simpleOn: 'ലളിത ദൃശ്യം ഓൺ ആണ്', simpleOff: 'ഇഫക്ടുകൾ തിരികെ വയ്ക്കുക', jump: 'ഒരു ഭാഗത്തേക്ക് പോകുക', turn: 'വളയം തിരിക്കുക', prev: 'മുമ്പത്തേത്', next: 'അടുത്തത്', close: 'അടയ്ക്കുക', untreated: 'യഥാർത്ഥ ചിത്രം', treated: 'ഗാലറി രൂപം', qr: 'ഈ സൈറ്റിന്റെ QR കോഡ്', play: 'ആദ്യ പ്രഭാഷണം കാണുക', subj: 'വിഷയങ്ങൾ' },
-    ar: { menu: 'القائمة', pause: 'إيقاف الحركة', simple: 'عرض مبسّط', install: 'تثبيت التطبيق', simpleOn: 'العرض المبسّط مفعّل', simpleOff: 'أعد تشغيل التأثيرات', jump: 'انتقل إلى قسم', turn: 'أدر الحلقة', prev: 'السابق', next: 'التالي', close: 'إغلاق', untreated: 'الصورة الأصلية', treated: 'معالجة المعرض', qr: 'رمز QR لهذا الموقع', play: 'شاهد أول محاضرة', subj: 'المواد' },
-    ur: { menu: 'مینو', pause: 'حرکت روکیں', simple: 'سادہ منظر', install: 'ایپ انسٹال کریں', simpleOn: 'سادہ منظر فعال ہے', simpleOff: 'اثرات واپس لائیں', jump: 'کسی حصے پر جائیں', turn: 'حلقہ گھمائیں', prev: 'پچھلا', next: 'اگلا', close: 'بند کریں', untreated: 'اصل تصویر', treated: 'گیلری شکل', qr: 'اس سائٹ کا QR کوڈ', play: 'پہلا لیکچر دیکھیں', subj: 'موضوعات' },
-    ta: { menu: 'பட்டி', pause: 'இயக்கத்தை நிறுத்து', simple: 'எளிய காட்சி', install: 'செயலியை நிறுவு', simpleOn: 'எளிய காட்சி இயக்கத்தில்', simpleOff: 'விளைவுகளை மீண்டும் இயக்கு', jump: 'ஒரு பகுதிக்கு செல்', turn: 'வளையத்தை சுழற்று', prev: 'முந்தைய', next: 'அடுத்த', close: 'மூடு', untreated: 'அசல் படம்', treated: 'காட்சி வடிவம்', qr: 'இந்த தளத்தின் QR குறியீடு', play: 'முதல் உரையைப் பார்', subj: 'பாடங்கள்' },
-    fr: { menu: 'Menu', pause: 'Mettre en pause', simple: 'Vue simple', install: 'Installer l\u2019app', simpleOn: 'Vue simple activée', simpleOff: 'Réactiver les effets', jump: 'Aller à une section', turn: 'Tourner l\u2019anneau', prev: 'Précédent', next: 'Suivant', close: 'Fermer', untreated: 'Photo d\u2019origine', treated: 'Traitement galerie', qr: 'Code QR de ce site', play: 'Voir la première intervention', subj: 'Sujets' },
-    es: { menu: 'Menú', pause: 'Pausar movimiento', simple: 'Vista simple', install: 'Instalar la app', simpleOn: 'Vista simple activada', simpleOff: 'Reactivar los efectos', jump: 'Ir a una sección', turn: 'Girar el anillo', prev: 'Anterior', next: 'Siguiente', close: 'Cerrar', untreated: 'Foto original', treated: 'Tratamiento de galería', qr: 'Código QR de este sitio', play: 'Ver la primera charla', subj: 'Materias' }
+    en: { sound: 'Sound', menu: 'Menu', pause: 'Pause motion', simple: 'Simple view', install: 'Install app', simpleOn: 'Simple view is on', simpleOff: 'Turn effects back on', jump: 'Jump to a section', turn: 'Turn the ring', prev: 'Previous', next: 'Next', close: 'Close', untreated: 'Untreated', treated: 'Gallery treatment', qr: 'QR code for this site', play: 'Play the first talk', subj: 'Subjects' },
+    ml: { sound: 'ശബ്ദം', menu: 'മെനു', pause: 'ചലനം നിർത്തുക', simple: 'ലളിത ദൃശ്യം', install: 'ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക', simpleOn: 'ലളിത ദൃശ്യം ഓൺ ആണ്', simpleOff: 'ഇഫക്ടുകൾ തിരികെ വയ്ക്കുക', jump: 'ഒരു ഭാഗത്തേക്ക് പോകുക', turn: 'വളയം തിരിക്കുക', prev: 'മുമ്പത്തേത്', next: 'അടുത്തത്', close: 'അടയ്ക്കുക', untreated: 'യഥാർത്ഥ ചിത്രം', treated: 'ഗാലറി രൂപം', qr: 'ഈ സൈറ്റിന്റെ QR കോഡ്', play: 'ആദ്യ പ്രഭാഷണം കാണുക', subj: 'വിഷയങ്ങൾ' },
+    ar: { sound: 'الصوت', menu: 'القائمة', pause: 'إيقاف الحركة', simple: 'عرض مبسّط', install: 'تثبيت التطبيق', simpleOn: 'العرض المبسّط مفعّل', simpleOff: 'أعد تشغيل التأثيرات', jump: 'انتقل إلى قسم', turn: 'أدر الحلقة', prev: 'السابق', next: 'التالي', close: 'إغلاق', untreated: 'الصورة الأصلية', treated: 'معالجة المعرض', qr: 'رمز QR لهذا الموقع', play: 'شاهد أول محاضرة', subj: 'المواد' },
+    ur: { sound: 'آواز', menu: 'مینو', pause: 'حرکت روکیں', simple: 'سادہ منظر', install: 'ایپ انسٹال کریں', simpleOn: 'سادہ منظر فعال ہے', simpleOff: 'اثرات واپس لائیں', jump: 'کسی حصے پر جائیں', turn: 'حلقہ گھمائیں', prev: 'پچھلا', next: 'اگلا', close: 'بند کریں', untreated: 'اصل تصویر', treated: 'گیلری شکل', qr: 'اس سائٹ کا QR کوڈ', play: 'پہلا لیکچر دیکھیں', subj: 'موضوعات' },
+    ta: { sound: 'ஒலி', menu: 'பட்டி', pause: 'இயக்கத்தை நிறுத்து', simple: 'எளிய காட்சி', install: 'செயலியை நிறுவு', simpleOn: 'எளிய காட்சி இயக்கத்தில்', simpleOff: 'விளைவுகளை மீண்டும் இயக்கு', jump: 'ஒரு பகுதிக்கு செல்', turn: 'வளையத்தை சுழற்று', prev: 'முந்தைய', next: 'அடுத்த', close: 'மூடு', untreated: 'அசல் படம்', treated: 'காட்சி வடிவம்', qr: 'இந்த தளத்தின் QR குறியீடு', play: 'முதல் உரையைப் பார்', subj: 'பாடங்கள்' },
+    fr: { sound: 'Son', menu: 'Menu', pause: 'Mettre en pause', simple: 'Vue simple', install: 'Installer l\u2019app', simpleOn: 'Vue simple activée', simpleOff: 'Réactiver les effets', jump: 'Aller à une section', turn: 'Tourner l\u2019anneau', prev: 'Précédent', next: 'Suivant', close: 'Fermer', untreated: 'Photo d\u2019origine', treated: 'Traitement galerie', qr: 'Code QR de ce site', play: 'Voir la première intervention', subj: 'Sujets' },
+    es: { sound: 'Sonido', menu: 'Menú', pause: 'Pausar movimiento', simple: 'Vista simple', install: 'Instalar la app', simpleOn: 'Vista simple activada', simpleOff: 'Reactivar los efectos', jump: 'Ir a una sección', turn: 'Girar el anillo', prev: 'Anterior', next: 'Siguiente', close: 'Cerrar', untreated: 'Foto original', treated: 'Tratamiento de galería', qr: 'Código QR de este sitio', play: 'Ver la primera charla', subj: 'Materias' }
   };
   function labelFor(k) {
     var l = document.documentElement.getAttribute('lang') || 'en';
     return (LBL[l] && LBL[l][k]) || LBL.en[k];
   }
   function relabel() {
+    try { navTools(); } catch (e) {}
     var q = function (s) { return document.querySelector(s); };
     var cmd = q('.x-cmdbtn'); if (cmd) cmd.innerHTML = '&#8984;K &nbsp;' + labelFor('menu');
     var turn = q('.x-cylbtn'); if (turn) turn.innerHTML = labelFor('turn') + ' &#8594;';
@@ -787,7 +788,7 @@
     if (nt[0]) nt[0].textContent = labelFor('simple');
     if (nt[1]) nt[1].textContent = labelFor('pause');
     var l2 = document.documentElement.getAttribute('lang') || 'en';
-    if (document.body) { var bb = document.body; bb.className = bb.className.replace(/\blang-[a-z]{2}\b/g, '').trim(); bb.classList.add(l2 === 'ml' ? 'lang-ml' : 'lang-en'); }
+    if (document.body) { var bb = document.body; bb.className = bb.className.replace(/\blang-[a-z]{2}\b/g, '').trim(); bb.classList.add('lang-' + l2); }
     var tod = q('.x-tod'); if (tod) { var t = tod.querySelector('.x-tod-t'); if (t) { var l = document.documentElement.getAttribute('lang') || 'en'; var A = { en: 'Available', ml: 'ലഭ്യം', ar: 'متاح', ur: 'دستیاب', ta: 'கிடைக்கிறது', fr: 'Disponible', es: 'Disponible' }; t.textContent = A[l] || A.en; } }
   }
 
@@ -849,20 +850,66 @@
   /* ---------- 27. the two switches live in the menu on a phone ---------- */
   function navTools() {
     var nav = document.querySelector('.nav');
-    if (!nav || document.querySelector('.x-navtools')) return;
+    if (!nav) return;
+    var old = nav.querySelector('.x-navtools');
+    if (old) old.remove();
     var box = el('div', 'x-navtools');
-    function item(key, act) {
+    function closeMenu() {
+      nav.classList.remove('open');
+      document.documentElement.classList.remove('nav-open');
+      var mb = document.getElementById('menu');
+      if (mb) mb.setAttribute('aria-expanded', 'false');
+    }
+    function row(key, toggle, act) {
       var b = el('button'); b.type = 'button';
-      b.textContent = labelFor(key);
-      b.addEventListener('click', function () { act(); nav.classList.remove('open'); });
+      if (toggle) b.setAttribute('data-toggle', '');
+      b.setAttribute('aria-pressed', toggle ? 'false' : 'false');
+      b.textContent = labelFor(key) || key;
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        var state = act();
+        if (state === 'close') { closeMenu(); return; }
+        if (toggle && typeof state === 'boolean') b.setAttribute('aria-pressed', state ? 'true' : 'false');
+      });
       box.appendChild(b);
       return b;
     }
-    item('jump', function () { var c = document.querySelector('.x-cmdbtn'); if (c) c.click(); else document.querySelector('.x-cmdk').classList.add('on'); });
-    var simpleBtn = document.querySelector('.simple-toggle');
-    if (simpleBtn) item('simple', function () { simpleBtn.click(); });
-    var pauseBtn = document.querySelector('.pause-motion:not(.simple-toggle):not(.install-app)');
-    if (pauseBtn) item('pause', function () { pauseBtn.click(); });
+    row('jump', false, function () {
+      var c = document.querySelector('.x-cmdbtn');
+      if (c) c.click(); else { var k = document.querySelector('.x-cmdk'); if (k) k.classList.add('on'); }
+      return 'close';
+    });
+    var simpleRow = row('simple', true, function () {
+      var t = document.querySelector('.simple-toggle');
+      if (t) t.click();
+      else {
+        var v = !document.documentElement.classList.contains('simple');
+        document.documentElement.classList.toggle('simple', v);
+        try { localStorage.setItem('simple', v ? '1' : '0'); } catch (e) {}
+        window.dispatchEvent(new Event('motionpref'));
+      }
+      return document.documentElement.classList.contains('simple');
+    });
+    simpleRow.setAttribute('aria-pressed', document.documentElement.classList.contains('simple') ? 'true' : 'false');
+    var pauseRow = row('pause', true, function () {
+      var pb = document.querySelector('.pause-motion:not(.simple-toggle):not(.install-app)');
+      if (pb) pb.click();
+      else {
+        var v = !document.documentElement.classList.contains('motion-paused');
+        document.documentElement.classList.toggle('motion-paused', v);
+        if (window.__lenis) { v ? window.__lenis.stop() : window.__lenis.start(); }
+        window.dispatchEvent(new Event('motionpref'));
+      }
+      return document.documentElement.classList.contains('motion-paused');
+    });
+    pauseRow.setAttribute('aria-pressed', document.documentElement.classList.contains('motion-paused') ? 'true' : 'false');
+    var soundRow = row('sound', true, function () {
+      var sb = document.querySelector('.x-snd');
+      if (sb) sb.click();
+      return sb ? sb.getAttribute('aria-pressed') === 'true' : false;
+    });
+    var sb0 = document.querySelector('.x-snd');
+    soundRow.setAttribute('aria-pressed', sb0 && sb0.getAttribute('aria-pressed') === 'true' ? 'true' : 'false');
     nav.appendChild(box);
   }
 
