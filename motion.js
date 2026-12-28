@@ -648,7 +648,7 @@
   var F = (window.SITE_CONFIG && window.SITE_CONFIG.features) || {};
   function on(k) { return F[k] !== false; }
   function smooth() {
-    if (!on('smoothScroll') || reduce || !window.Lenis) return;
+    if (!on('smoothScroll') || reduce || !window.Lenis || window.matchMedia('(pointer: coarse)').matches) return;
     var lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 1, touchMultiplier: 1.6 });
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
     window.__lenis = lenis;

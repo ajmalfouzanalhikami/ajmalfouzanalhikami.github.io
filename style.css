@@ -825,3 +825,22 @@ html.simple .grain{display:none}
 .ph-card p{margin:0;color:var(--ink-soft);line-height:1.65;font-size:.95rem}
 html[lang="ml"] .ph-tag,html[lang="ta"] .ph-tag,html[lang="ar"] .ph-tag,html[lang="ur"] .ph-tag{letter-spacing:0;text-transform:none;font-size:.68rem}
 @media (max-width:700px){.ph-grid{grid-template-columns:1fr}}
+
+
+/* Scroll fix 2026-12-28: native scrolling, no scroll hijack */
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+html,body{overflow-x:clip;overscroll-behavior-y:auto}
+body{touch-action:pan-y}
+html.preloading body{overflow:auto}
+#pre{display:none!important}
+.site-head{max-height:66px}
+.head-in{height:64px;min-height:64px}
+section{scroll-margin-top:76px}
+#bg3d,.grain,.spotlight,#glow{pointer-events:none!important}
+@media(max-width:900px){
+ .site-head{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+ .nav{max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}
+ .split .fig{position:static}
+ #bg3d,.grain,.spotlight{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

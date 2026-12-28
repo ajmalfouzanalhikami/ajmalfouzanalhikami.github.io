@@ -6,7 +6,7 @@ window.SITE_CONFIG = {
   features: {
     /* experience layer */
     world3d: true,        /* the persistent WebGL scene behind the page */
-    smoothScroll: true,   /* Lenis */
+    smoothScroll: false,   /* Lenis */
     spine: true,          /* the journey rail with its stops */
     reveals: true,        /* staged scroll arrivals */
     odometers: true,      /* rolling numbers */
