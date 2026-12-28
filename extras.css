@@ -197,3 +197,6 @@ html[dir="rtl"] .x-progress{transform-origin:100% 50%}
   .prose{font-size:1.02rem;line-height:1.62}
   .lede{font-size:1.06rem}
 }
+
+/* SCROLLFIX */
+.x-reel{height:auto!important;min-height:0!important}.x-reel .stick{position:static!important;height:auto!important;min-height:0!important}.x-cyl{height:auto!important;overflow:visible!important}.x-mesh,.x-trail,.x-conf,.x-diss{display:none!important}

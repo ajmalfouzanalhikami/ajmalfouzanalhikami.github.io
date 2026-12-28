@@ -5,22 +5,22 @@ window.SITE_CONFIG = {
   siteUrl: 'https://ajmalfouzanalhikami.github.io/',
   features: {
     /* experience layer */
-    world3d: true,        /* the persistent WebGL scene behind the page */
+    world3d: false,        /* the persistent WebGL scene behind the page */
     smoothScroll: false,   /* Lenis */
-    spine: true,          /* the journey rail with its stops */
-    reveals: true,        /* staged scroll arrivals */
-    odometers: true,      /* rolling numbers */
-    routeMap: true,       /* self-drawing Kerala to Madinah route */
-    classChart: true,     /* the 103-bar field */
-    skillsOrbit: true,    /* draggable 3D ring of his subjects */
-    popCards: true,       /* cards that pop in */
+    spine: false,          /* the journey rail with its stops */
+    reveals: false,        /* staged scroll arrivals */
+    odometers: false,      /* rolling numbers */
+    routeMap: false,       /* self-drawing Kerala to Madinah route */
+    classChart: false,     /* the 103-bar field */
+    skillsOrbit: false,    /* draggable 3D ring of his subjects */
+    popCards: false,       /* cards that pop in */
     videos: true,         /* the five talk embeds */
-    pointerFx: true,      /* desktop spotlight and magnetic buttons */
-    magnetic: true,
+    pointerFx: false,      /* desktop spotlight and magnetic buttons */
+    magnetic: false,
     grain: false,         /* off: it cost paint time and added nothing on a phone */
     pwa: true,            /* install prompt, only when the browser offers it */
     scramble: false,      /* off: it reads as broken text on a phone */
-    tilt: true,           /* phone tilt, asks permission on first tap */
+    tilt: false,           /* phone tilt, asks permission on first tap */
 
     /* built, switched off until the material or the account exists */
     guestbook: false,     /* needs a backend or a third-party service */
@@ -33,33 +33,33 @@ window.SITE_CONFIG = {
     sound: true,          /* silent until the speaker button is tapped */
     commandMenu: true,    /* Cmd/Ctrl-K jump menu */
     radialMenu: false,    /* replaced by the menu sheet on phones: it said nothing */
-    nameRing: true,       /* rotating name ring above the footer */
-    fillHead: true,       /* outline headings that fill on arrival */
-    extrude: true,        /* layered numerals on the hero stats */
-    glass: true,          /* frosted panels on the talk cards */
-    cursorTrail: true,    /* desktop pointer trail */
-    particleWave: true,   /* dot wave in the contact band */
+    nameRing: false,       /* rotating name ring above the footer */
+    fillHead: false,       /* outline headings that fill on arrival */
+    extrude: false,        /* layered numerals on the hero stats */
+    glass: false,          /* frosted panels on the talk cards */
+    cursorTrail: false,    /* desktop pointer trail */
+    particleWave: false,   /* dot wave in the contact band */
     stickers: false,      /* cut in the reading-first pass */
     beforeAfter: true,    /* untreated / treated comparison in the gallery */
-    haptics: true,        /* short tap feedback where the phone supports it */
+    haptics: false,        /* short tap feedback where the phone supports it */
     editPanel: true,      /* ?edit=1 opens the copy-editing panel */
-    galleryCylinder: true, /* the ten photographs arranged in a turning ring */
+    galleryCylinder: false, /* the ten photographs arranged in a turning ring */
     projects: true,       /* the carousel of the work, with case-study sheets */
-    ripple: true,         /* ripple distortion on the gallery photographs */
-    bento: true,          /* bento grid holding the subjects orbit and the numbers */
+    ripple: false,         /* ripple distortion on the gallery photographs */
+    bento: false,          /* bento grid holding the subjects orbit and the numbers */
     reel: false,          /* cut in the reading-first pass: it interrupted reading */
     timeOfDay: true,      /* the page tint follows the hour in Madinah */
-    mesh: true,           /* slow animated gradient mesh behind the page */
+    mesh: false,           /* slow animated gradient mesh behind the page */
     morph: false,         /* cut in the reading-first pass */
-    easter: true,         /* typing his family name sets off confetti */
+    easter: false,         /* typing his family name sets off confetti */
     qr: true,             /* scannable card for the site address */
     dissolve: false,      /* cut in the reading-first pass: decoration without meaning */
     progress: true,       /* reading progress bar, CSS scroll-driven with a fallback */
-    numeral3d: true,      /* WebGL extruded hero numerals */
+    numeral3d: false,      /* WebGL extruded hero numerals */
     recruiterMode: true
   },
   videoSlots: 5,
-  version: '3.2'
+  version: '3.3-scrollfix'
 };
 
 /* Debug overrides, useful for checking the fallbacks:

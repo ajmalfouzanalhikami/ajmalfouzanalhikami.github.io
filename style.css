@@ -844,3 +844,17 @@ section{scroll-margin-top:76px}
  #bg3d,.grain,.spotlight{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* SCROLLFIX strong native scroll */
+html{height:auto!important;overflow-y:auto!important;overflow-x:clip!important;scroll-behavior:auto!important;scroll-padding-top:76px}
+body{height:auto!important;min-height:0!important;overflow-y:visible!important;overflow-x:clip!important;position:static!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch}
+body.locked,html.preloading body{overflow-y:visible!important}
+#bg3d,#glow,#curtain,#pre,.grain,.spotlight,.spine,.x-mesh,.x-trail,.x-conf,.x-diss,.pcanvas{display:none!important}
+.site-head{position:sticky!important;top:0;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.head-in{min-height:64px!important}
+main,section,.hero,.x-reel,.x-reel .stick{height:auto!important;min-height:0!important;position:relative!important}
+.split .fig{position:static!important}
+.rv,[data-reveal],.pop{opacity:1!important;transform:none!important;visibility:visible!important;transition:none!important;animation:none!important}
+*{scroll-snap-type:none!important;scroll-snap-align:none!important}
+@media(max-width:860px){.site-head{position:sticky!important}.nav{max-height:calc(100dvh - 64px);overflow-y:auto}img,video{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
