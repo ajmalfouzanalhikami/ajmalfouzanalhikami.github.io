@@ -449,7 +449,7 @@
     if (items.length < 3 || !host) return;
     var wrap = el('div', 'x-proj');
     wrap.innerHTML = '';
-    var rail = el('div', 'x-rail'); rail.setAttribute('role', 'list');
+    var rail = el('div', 'x-rail'); rail.setAttribute('role', 'group');
     wrap.appendChild(rail);
     var col = el('div', 'wrap'); col.appendChild(wrap);
     host.parentNode.insertBefore(col, host);
