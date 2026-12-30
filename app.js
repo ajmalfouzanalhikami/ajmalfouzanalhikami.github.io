@@ -19,11 +19,28 @@
     if (sel && sel.value !== l) sel.value = l;
     try { localStorage.setItem('lang', l); } catch (e) {}
   }
-  var qs = null;
-  try { qs = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-  setLang(qs || saved || 'en');
+  /* Each language is its own page at its own URL, so the switcher navigates
+     instead of swapping text. That lets every page load only the font faces
+     its own script needs. The choice is remembered, and a visitor who lands
+     on the root page gets the language they picked last time. */
+  function urlFor(l) { return l === 'en' ? '/' : '/' + l + '/'; }
+  var PAGE_LANG = (d.documentElement.getAttribute('lang') || 'en').toLowerCase();
+  if (LANGS.indexOf(PAGE_LANG) < 0) PAGE_LANG = 'en';
+  var here = location.pathname.replace(/\/$/, '/');
+  var atRoot = here === '/' || here === '/index.html';
+  if (atRoot && saved && LANGS.indexOf(saved) >= 0 && saved !== PAGE_LANG) {
+    location.replace(urlFor(saved) + location.hash);
+    return;
+  }
+  setLang(PAGE_LANG);
   var sel = $('#lang');
-  if (sel) sel.addEventListener('change', function () { setLang(sel.value); });
+  if (sel) sel.addEventListener('change', function () {
+    var l = sel.value;
+    if (LANGS.indexOf(l) < 0) l = 'en';
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    if (l === PAGE_LANG) return;
+    location.href = urlFor(l) + location.hash;
+  });
 
   /* ---------- intro curtain ---------- */
   function openCurtain() {
