@@ -232,3 +232,7 @@ html[lang="ml"] .en{display:none!important}
   .x-navtools button{padding:13px 2px}
 }
 html.nav-open .x-simplebar{display:none!important}
+
+/* a11y step 1b: these labels sit in read.css, which loads last, so the fix belongs here */
+.sec-num{color:#8a3a1d;opacity:1}
+.chan .what .en,.chan .handle .en,.ph-tag .en{color:#4a5064}
