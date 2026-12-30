@@ -622,7 +622,7 @@
 (function(){
   function add(src){var t=document.createElement("script");t.type="module";t.src=src;document.body.appendChild(t);}
   function go(){
-    setTimeout(function(){add("scene3d.js?v=43");},400);
+    setTimeout(function(){add("scene3d.js?v=43");},2200);
     setTimeout(function(){add("numerals3d.js?v=27");},2600);
   }
   if(document.readyState==="complete"){go();}else{addEventListener("load",go);}
