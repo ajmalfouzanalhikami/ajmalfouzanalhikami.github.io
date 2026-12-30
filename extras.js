@@ -473,7 +473,7 @@
       rail.innerHTML = '';
       items.forEach(function (it, i) {
         var card = el('button', 'x-card');
-        card.type = 'button'; card.setAttribute('role', 'listitem');
+        card.type = 'button'; 
         card.innerHTML = '<span class="n">' + String(i + 1).padStart(2, '0') + '</span><h3></h3><p></p><span class="go">&#8594;</span>';
         card.querySelector('h3').textContent = it.title;
         card.querySelector('p').textContent = it.lede.length > 130 ? it.lede.slice(0, 128).replace(/\s+\S*$/, '') + '\u2026' : it.lede;

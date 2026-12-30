@@ -176,7 +176,6 @@
     }
     figs.forEach(function (f, i) {
       f.setAttribute('tabindex', '0');
-      f.setAttribute('role', 'button');
       f.addEventListener('click', function () { show(i); lb.classList.add('open'); d.body.classList.add('locked'); });
       f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); lb.classList.add('open'); d.body.classList.add('locked'); } });
     });

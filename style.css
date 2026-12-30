@@ -858,3 +858,9 @@ main,section,.hero,.x-reel,.x-reel .stick{height:auto!important;min-height:0!imp
 *{scroll-snap-type:none!important;scroll-snap-align:none!important}
 @media(max-width:860px){.site-head{position:sticky!important}.nav{max-height:calc(100dvh - 64px);overflow-y:auto}img,video{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* a11y step 1: contrast on small labels, and a 24px touch target on the org link */
+.sec-num{color:var(--accent-d)}
+.tag{color:#0f5f6d}
+.portrait figcaption .en,.portrait figcaption .ml{color:var(--ink-soft)}
+.acc summary a{min-height:24px;min-width:24px;display:inline-flex;align-items:center}
