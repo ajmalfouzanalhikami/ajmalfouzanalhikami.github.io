@@ -1,6 +1,6 @@
-/* Ajmal Fouzan Alhikami — portfolio v3
+/* Ajmal Fouzan Alhikami, portfolio v3
    PALETTE IS TOKEN-DRIVEN: change data-theme on <html> to swap the whole scheme.
-   Default: Iznik tilework — cream ground, cobalt structure, turquoise + terracotta accents. */
+   Default: Iznik tilework, cream ground, cobalt structure, turquoise + terracotta accents. */
 :root{
   --max:1140px;
   --ease:cubic-bezier(.2,.7,.25,1);
@@ -817,7 +817,7 @@ html.simple .pcanvas,html.no-reveals .pcanvas{display:none}
 @media (prefers-reduced-motion:reduce){.grain{animation:none;opacity:.035}}
 html.simple .grain{display:none}
 
-/* placeholder blocks awaiting his material — visibly marked, never invented */
+/* placeholder blocks awaiting his material, visibly marked, never invented */
 .ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
 .ph-card{position:relative;padding:22px;border:1px dashed var(--line-2);border-radius:16px;background:color-mix(in srgb,var(--surface) 80%,transparent)}
 .ph-tag{display:inline-block;margin-bottom:10px;padding:5px 10px;border-radius:999px;background:var(--accent-2);color:#fff;

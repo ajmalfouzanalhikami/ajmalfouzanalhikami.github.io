@@ -1,4 +1,4 @@
-/* Ajmal Fouzan Alhikami — interactions */
+/* Ajmal Fouzan Alhikami, interactions */
 (function () {
   var d = document, root = d.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

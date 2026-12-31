@@ -164,7 +164,7 @@ body.has3d .site-head{z-index:900!important}
 .acc summary{list-style:none;display:flex;gap:14px;align-items:baseline;padding:16px 0}
 .acc summary::-webkit-details-marker{display:none}
 .acc summary::before{content:"+";font-family:var(--sans);font-size:15px;color:var(--terracotta,#b4562f);flex:0 0 14px}
-.acc[open] summary::before{content:"–"}
+.acc[open] summary::before{content:"−"}
 .acc .body{padding:0 0 18px 28px;max-width:var(--measure)}
 .acc .body p{margin:0 0 .9em}
 .acc .org{display:block;margin-top:4px;font-size:13px;color:var(--ink-soft)}
@@ -178,7 +178,7 @@ body.has3d .site-head{z-index:900!important}
 /* ---- accordion: the marker sits beside the text, the org under it ---- */
 .acc summary{display:grid!important;grid-template-columns:16px 1fr;gap:6px 12px;align-items:start;padding:16px 0}
 .acc summary::before{content:"+";grid-row:1 / span 2;line-height:1.35;color:var(--terracotta,#b4562f)}
-.acc[open] summary::before{content:"–"}
+.acc[open] summary::before{content:"−"}
 .acc summary .role{display:block;font-size:1.02rem;line-height:1.35;color:var(--ink)}
 .acc summary .org{display:block;grid-column:2;margin-top:2px;font-size:12.5px;letter-spacing:.02em;color:var(--ink-soft)}
 .acc summary .org a{color:var(--cobalt,#12306f)}
